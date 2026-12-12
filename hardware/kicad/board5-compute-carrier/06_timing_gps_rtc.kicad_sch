@@ -1,0 +1,1650 @@
+(kicad_sch
+  (version 20231120)
+  (generator "kestrel-schdraw")
+  (uuid "7a565afc-358e-46ef-802a-544ba6f2cc59")
+  (paper "A3")
+  (title_block
+		(title "Board 5 — Timing: GPS + RTC")
+		(date "2026-08-27")
+		(rev "0.1")
+		(company "Kestrel — KE4CON")
+		(comment 1 "GPS module + bulkhead SMA + bias injection + 1575.42 MHz BPF (Q11); PPS to CM5; DS3231-class RTC + CR2032 holder (Q13, s")
+		(comment 2 "See kicad-schematic-plan.md for the full sheet contract")
+	)
+  (lib_symbols
+    (symbol "Connector_Generic:Conn_01x06"
+    		(pin_names
+    			(offset 1.016)
+    			(hide yes)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "J"
+    			(at 0 7.62 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Value" "Conn_01x06"
+    			(at 0 -10.16 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Footprint" ""
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" ""
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "connector"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_fp_filters" "Connector*:*_1x??_*"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "Conn_01x06_1_1"
+    			(rectangle
+    				(start -1.27 6.35)
+    				(end 1.27 -8.89)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type background)
+    				)
+    			)
+    			(rectangle
+    				(start -1.27 5.207)
+    				(end 0 4.953)
+    				(stroke
+    					(width 0.1524)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(rectangle
+    				(start -1.27 2.667)
+    				(end 0 2.413)
+    				(stroke
+    					(width 0.1524)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(rectangle
+    				(start -1.27 0.127)
+    				(end 0 -0.127)
+    				(stroke
+    					(width 0.1524)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(rectangle
+    				(start -1.27 -2.413)
+    				(end 0 -2.667)
+    				(stroke
+    					(width 0.1524)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(rectangle
+    				(start -1.27 -4.953)
+    				(end 0 -5.207)
+    				(stroke
+    					(width 0.1524)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(rectangle
+    				(start -1.27 -7.493)
+    				(end 0 -7.747)
+    				(stroke
+    					(width 0.1524)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(pin passive line
+    				(at -5.08 5.08 0)
+    				(length 3.81)
+    				(name "Pin_1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -5.08 2.54 0)
+    				(length 3.81)
+    				(name "Pin_2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -5.08 0 0)
+    				(length 3.81)
+    				(name "Pin_3"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "3"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -5.08 -2.54 0)
+    				(length 3.81)
+    				(name "Pin_4"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "4"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -5.08 -5.08 0)
+    				(length 3.81)
+    				(name "Pin_5"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "5"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -5.08 -7.62 0)
+    				(length 3.81)
+    				(name "Pin_6"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "6"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+    (symbol "power:GND"
+    		(power global)
+    		(pin_numbers
+    			(hide yes)
+    		)
+    		(pin_names
+    			(offset 0)
+    			(hide yes)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "#PWR"
+    			(at 0 -6.35 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Value" "GND"
+    			(at 0 -3.81 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Footprint" ""
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" ""
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "global power"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "GND_0_1"
+    			(polyline
+    				(pts
+    					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    		)
+    		(symbol "GND_1_1"
+    			(pin power_in line
+    				(at 0 0 270)
+    				(length 0)
+    				(name ""
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+    (symbol "Timer_RTC:DS3231M"
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "U"
+    			(at -7.62 8.89 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify right)
+    			)
+    		)
+    		(property "Value" "DS3231M"
+    			(at 10.16 8.89 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify right)
+    			)
+    		)
+    		(property "Footprint" "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"
+    			(at 0 -15.24 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" "http://datasheets.maximintegrated.com/en/ds/DS3231.pdf"
+    			(at 6.858 1.27 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "Extremely Accurate I2C-Integrated RTC/TCXO/Crystal SOIC-16"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "RTC TCXO Realtime Time Clock Crystal Oscillator I2C"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_fp_filters" "SOIC*7.5x10.3mm*P1.27mm*"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "DS3231M_0_1"
+    			(rectangle
+    				(start -10.16 7.62)
+    				(end 10.16 -7.62)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type background)
+    				)
+    			)
+    		)
+    		(symbol "DS3231M_1_1"
+    			(pin open_collector line
+    				(at 12.7 5.08 180)
+    				(length 2.54)
+    				(name "32KHZ"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin power_in line
+    				(at -2.54 10.16 270)
+    				(length 2.54)
+    				(name "VCC"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin open_collector line
+    				(at 12.7 -2.54 180)
+    				(length 2.54)
+    				(name "~{INT}/SQW"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "3"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin bidirectional line
+    				(at -12.7 -5.08 0)
+    				(length 2.54)
+    				(name "~{RST}"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "4"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -10.16 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "5"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -10.16 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "6"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -10.16 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "7"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -10.16 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "8"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -10.16 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "9"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -10.16 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "10"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -10.16 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "11"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -10.16 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "12"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin power_in line
+    				(at 0 -10.16 90)
+    				(length 2.54)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "13"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin power_in line
+    				(at 0 10.16 270)
+    				(length 2.54)
+    				(name "VBAT"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "14"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin bidirectional line
+    				(at -12.7 2.54 0)
+    				(length 2.54)
+    				(name "SDA"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "15"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin input line
+    				(at -12.7 5.08 0)
+    				(length 2.54)
+    				(name "SCL"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "16"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+    (symbol "Device:C"
+    		(pin_numbers
+    			(hide yes)
+    		)
+    		(pin_names
+    			(offset 0.254)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "C"
+    			(at 0.635 2.54 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Value" "C"
+    			(at 0.635 -2.54 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Footprint" ""
+    			(at 0.9652 -3.81 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" ""
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "Unpolarized capacitor"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "cap capacitor"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_fp_filters" "C_*"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "C_0_1"
+    			(polyline
+    				(pts
+    					(xy -2.032 0.762) (xy 2.032 0.762)
+    				)
+    				(stroke
+    					(width 0.508)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -2.032 -0.762) (xy 2.032 -0.762)
+    				)
+    				(stroke
+    					(width 0.508)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    		)
+    		(symbol "C_1_1"
+    			(pin passive line
+    				(at 0 3.81 270)
+    				(length 2.794)
+    				(name ""
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -3.81 90)
+    				(length 2.794)
+    				(name ""
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+    (symbol "Device:Battery_Cell"
+    		(pin_numbers
+    			(hide yes)
+    		)
+    		(pin_names
+    			(offset 0)
+    			(hide yes)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "BT"
+    			(at 2.54 2.54 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Value" "Battery_Cell"
+    			(at 2.54 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Footprint" ""
+    			(at 0 1.524 90)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" ""
+    			(at 0 1.524 90)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "Single-cell battery"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Sim.Device" "V"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Sim.Type" "DC"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Sim.Pins" "1=+ 2=-"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "battery cell"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "Battery_Cell_0_1"
+    			(rectangle
+    				(start -2.286 1.778)
+    				(end 2.286 1.524)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(rectangle
+    				(start -1.524 1.016)
+    				(end 1.524 0.508)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0 1.778) (xy 0 2.54)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0 0.762) (xy 0 0)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.762 3.048) (xy 1.778 3.048)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 1.27 3.556) (xy 1.27 2.54)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    		)
+    		(symbol "Battery_Cell_1_1"
+    			(pin passive line
+    				(at 0 5.08 270)
+    				(length 2.54)
+    				(name "+"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -2.54 90)
+    				(length 2.54)
+    				(name "-"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+    (symbol "power:PWR_FLAG"
+    		(power global)
+    		(pin_numbers
+    			(hide yes)
+    		)
+    		(pin_names
+    			(offset 0)
+    			(hide yes)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "#FLG"
+    			(at 0 1.905 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Value" "PWR_FLAG"
+    			(at 0 3.81 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Footprint" ""
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" ""
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "Special symbol for telling ERC where power comes from"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "flag power"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "PWR_FLAG_0_0"
+    			(pin power_out line
+    				(at 0 0 90)
+    				(length 0)
+    				(name ""
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(symbol "PWR_FLAG_0_1"
+    			(polyline
+    				(pts
+    					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+  )
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x06")
+    (at 129.54 110.49 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3b19e035-dfb3-423c-9187-8e2580bb825e")
+    (property "Reference" "J55" (at 128 98 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "SparkFun NEO-M9N breakout (daughter)" (at 112 100.5 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical" (at 129.54 110.49 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 129.54 110.49 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "ab19f7d3-2b89-4bc8-9299-105365d9a437"))
+    (pin "2" (uuid "66b91e8e-6801-4bc0-8169-e3d3f69c1c1a"))
+    (pin "3" (uuid "f434165c-665f-47d7-9a02-74755d155c19"))
+    (pin "4" (uuid "f5254a51-2198-4d5e-9698-872ada5b0ceb"))
+    (pin "5" (uuid "0dbdfe9d-cb69-437b-a7ff-f9c39884cc05"))
+    (pin "6" (uuid "e29e30c3-10a9-4076-af72-7eac9faa9a56"))
+    (instances
+      (project "board5-compute-carrier"
+        (path "/e640b2c4-0b48-4ef8-8659-4777defd2d69/6fd76efa-e882-4936-93bf-9473a092fe2d"
+          (reference "J55")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (global_label "+3V3"
+    (shape passive)
+    (at 124.46 105.41 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "afe0c00a-269f-4bc4-bd82-8231507c4dea")
+  )
+  (global_label "GPS_TX"
+    (shape output)
+    (at 124.46 110.49 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "73eb6c18-92ec-44f9-af1e-52012516a547")
+  )
+  (global_label "GPS_RX"
+    (shape input)
+    (at 124.46 113.03 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "ca203c21-c03d-4199-8035-2fd8b66838a6")
+  )
+  (global_label "GPS_PPS"
+    (shape output)
+    (at 124.46 115.57 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "00ba20be-751c-4c1a-ba08-739439ab3817")
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 124.46 107.95 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "62c6002f-90aa-4edf-84cd-d8aaf4d888a6")
+    (property "Reference" "#PWR0203" (at 127.0 110.49000000000001 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Value" "GND" (at 124.46 114.3 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 124.46 107.95 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 124.46 107.95 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "ae37fb3c-e07d-4900-842c-654cee3dfadc"))
+    (instances
+      (project "board5-compute-carrier"
+        (path "/e640b2c4-0b48-4ef8-8659-4777defd2d69/6fd76efa-e882-4936-93bf-9473a092fe2d"
+          (reference "#PWR0203")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (no_connect
+    (at 124.46 118.11)
+    (uuid "05d3184e-ed04-4ca2-b0ff-702f8f2a6dac")
+  )
+  (symbol
+    (lib_id "Timer_RTC:DS3231M")
+    (at 209.55 115.57 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "df3027aa-4f24-4be1-bafc-70247783f43c")
+    (property "Reference" "U8" (at 223 103 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "DS3231M" (at 223 105.5 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm" (at 209.55 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 209.55 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "4af2c369-adf7-4967-963e-063941a33282"))
+    (pin "2" (uuid "b17f672f-3a36-4e01-9f60-a2c8b5226748"))
+    (pin "3" (uuid "37495551-5a42-4406-87c2-9004b558e016"))
+    (pin "4" (uuid "fe4f27b8-bc03-4810-912c-2ad63feca76b"))
+    (pin "5" (uuid "e779b978-0c3b-408c-baed-daef62292022"))
+    (pin "6" (uuid "23db6482-96e8-43f3-8bc3-fb6b120d2566"))
+    (pin "7" (uuid "f307f853-4c76-429e-a398-39872bab8337"))
+    (pin "8" (uuid "26f20ca9-ded8-4302-800c-14ba1d76c470"))
+    (pin "9" (uuid "abaee553-cb22-4e25-9f02-3e7cd2f0f0bb"))
+    (pin "10" (uuid "ef906d82-069b-4952-8acc-09358db4ca61"))
+    (pin "11" (uuid "52fca966-d7a8-4214-a83f-9feb3a62b4fc"))
+    (pin "12" (uuid "18804035-60ba-47c1-ad6f-120d3a29579f"))
+    (pin "13" (uuid "b30b0af4-0074-4daa-90eb-8b98746ff98f"))
+    (pin "14" (uuid "0978e7a4-e7ca-4e0f-a553-0955acf7faa6"))
+    (pin "15" (uuid "460bf7b9-51ff-4088-8a98-2fca83eb3657"))
+    (pin "16" (uuid "1a31ec85-b2b2-44c1-af6d-cf17146a1a2b"))
+    (instances
+      (project "board5-compute-carrier"
+        (path "/e640b2c4-0b48-4ef8-8659-4777defd2d69/6fd76efa-e882-4936-93bf-9473a092fe2d"
+          (reference "U8")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 207.01 105.41) (xy 207.01 101.6)
+    )
+    (stroke (width 0) (type default))
+    (uuid "9f57507e-d8d1-4d5a-bd3e-561668721648")
+  )
+  (global_label "+3V3"
+    (shape passive)
+    (at 207.01 101.6 90)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "4f9b0f0c-9fc6-4e6a-b255-c8e0761c44d8")
+  )
+  (wire
+    (pts
+      (xy 209.55 105.41) (xy 209.55 101.6)
+    )
+    (stroke (width 0) (type default))
+    (uuid "831c7260-5cd8-45a1-af4d-40b2fb0eba6a")
+  )
+  (global_label "VBAT_RTC"
+    (shape passive)
+    (at 209.55 101.6 90)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "b006d0cb-d4a2-4c08-af57-ea66743e0023")
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 209.55 125.73 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a819d2ed-ca2c-4844-9e23-c6c84ebcf456")
+    (property "Reference" "#PWR0204" (at 212.09 128.27 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Value" "GND" (at 209.55 132.08 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 209.55 125.73 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 209.55 125.73 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "f603dc0a-2127-431a-8843-56fce417e89e"))
+    (instances
+      (project "board5-compute-carrier"
+        (path "/e640b2c4-0b48-4ef8-8659-4777defd2d69/6fd76efa-e882-4936-93bf-9473a092fe2d"
+          (reference "#PWR0204")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 196.85 110.49) (xy 193.04 110.49)
+    )
+    (stroke (width 0) (type default))
+    (uuid "30064c1a-05a5-4462-86e2-e48c9f52dafc")
+  )
+  (global_label "I2C1_SCL"
+    (shape bidirectional)
+    (at 193.04 110.49 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "99b3b3ea-c532-455e-b3a8-b31da08023ef")
+  )
+  (wire
+    (pts
+      (xy 196.85 113.03) (xy 193.04 113.03)
+    )
+    (stroke (width 0) (type default))
+    (uuid "e1427279-2dfb-494d-b615-da72533e9e87")
+  )
+  (global_label "I2C1_SDA"
+    (shape bidirectional)
+    (at 193.04 113.03 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "476c665e-670c-43ee-997d-3a6671f5b817")
+  )
+  (no_connect
+    (at 222.25 110.49)
+    (uuid "ebad481f-af27-40bc-879c-a16244a57ac1")
+  )
+  (no_connect
+    (at 222.25 118.11)
+    (uuid "83c9de07-7d69-4fea-8c78-004cd1470800")
+  )
+  (no_connect
+    (at 196.85 120.65)
+    (uuid "5287bb48-1a78-4260-ace7-e5362138492a")
+  )
+  (global_label "+3V3"
+    (shape passive)
+    (at 245.11 100.33 90)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "e59f8cf2-ed62-41e8-94ef-a1f7366c3893")
+  )
+  (symbol
+    (lib_id "Device:C")
+    (at 245.11 104.14 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a4400725-395d-493b-86a4-2476245b9a25")
+    (property "Reference" "C55" (at 246.5 102.5 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n" (at 246.5 105 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 245.11 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 245.11 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "28733b42-ef70-435e-8726-9e328b7c98a8"))
+    (pin "2" (uuid "4410402a-1242-4f6b-bcb8-e645c559c547"))
+    (instances
+      (project "board5-compute-carrier"
+        (path "/e640b2c4-0b48-4ef8-8659-4777defd2d69/6fd76efa-e882-4936-93bf-9473a092fe2d"
+          (reference "C55")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 245.11 107.95 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5b3ff5fd-f583-4f78-a0a6-1f02b809966c")
+    (property "Reference" "#PWR0205" (at 247.65 110.49000000000001 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Value" "GND" (at 245.11 114.3 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 245.11 107.95 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 245.11 107.95 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "07360285-b4aa-44d8-a266-5d017ca33e5e"))
+    (instances
+      (project "board5-compute-carrier"
+        (path "/e640b2c4-0b48-4ef8-8659-4777defd2d69/6fd76efa-e882-4936-93bf-9473a092fe2d"
+          (reference "#PWR0205")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "Device:Battery_Cell")
+    (at 256.54 124.46 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c2a4629d-f4d1-4bfc-a363-19210cacd2c6")
+    (property "Reference" "BT1" (at 259.5 119 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "CR2032 (holder, serviceable)" (at 259.5 121.5 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "kestrel:BatteryHolder_Keystone_3034_1x20mm" (at 256.54 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 256.54 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "cbc5863c-a810-4a43-b149-23483d10088e"))
+    (pin "2" (uuid "fc6bc086-4285-4991-acc0-f3344ffc0037"))
+    (instances
+      (project "board5-compute-carrier"
+        (path "/e640b2c4-0b48-4ef8-8659-4777defd2d69/6fd76efa-e882-4936-93bf-9473a092fe2d"
+          (reference "BT1")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (wire
+    (pts
+      (xy 256.54 119.38) (xy 256.54 116.84)
+    )
+    (stroke (width 0) (type default))
+    (uuid "e30d3741-11c4-4725-89c1-42a1b83f3836")
+  )
+  (global_label "VBAT_RTC"
+    (shape passive)
+    (at 256.54 116.84 90)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "3e31de01-5866-4a6e-8d9c-022dfc76588d")
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 256.54 116.84 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0e5661fb-b97b-4ab8-85c1-e2f531535ab6")
+    (property "Reference" "#FLG0206" (at 259.08000000000004 114.3 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Value" "PWR_FLAG" (at 256.54 111.76 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Footprint" "" (at 256.54 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 256.54 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "a32c3851-6654-46e9-9d61-cf8539997bc8"))
+    (instances
+      (project "board5-compute-carrier"
+        (path "/e640b2c4-0b48-4ef8-8659-4777defd2d69/6fd76efa-e882-4936-93bf-9473a092fe2d"
+          (reference "#FLG0206")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol
+    (lib_id "power:GND")
+    (at 256.54 127.0 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "70722e82-52c5-4581-afab-99eb5f3e2e44")
+    (property "Reference" "#PWR0207" (at 259.08000000000004 129.54 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Value" "GND" (at 256.54 133.35 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 256.54 127.0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 256.54 127.0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "16a30248-bcb7-41ae-a99e-0206f35449f4"))
+    (instances
+      (project "board5-compute-carrier"
+        (path "/e640b2c4-0b48-4ef8-8659-4777defd2d69/6fd76efa-e882-4936-93bf-9473a092fe2d"
+          (reference "#PWR0207")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (text "TIMING (Ch8). GPS chain, rev-0 answer 2026-08-27: the purchased SparkFun\nNEO-M9N breakout mounts as a daughterboard — it carries its own SAW filter,\nLNA, and active-antenna bias, so no board-5 RF chain is needed. Rear bulkhead\nSMA -> u.FL pigtail (purchased) -> breakout. Header pin order VERIFIED AGAINST\nTHE PHYSICAL BOARD when it arrives. Canning + bias-vs-can-wall stay Ch8 Q11."
+    (at 45 50 0)
+    (effects (font (size 2.0 2.0)) (justify left))
+    (uuid "aca3cfa4-bc61-4a60-8574-97e6e78e46e9")
+  )
+  (text "RTC drawn as decided 2026-08-19 (Ch8 Q13): DS3231-class TCXO part — its\n2 ppm holds FT8-grade time off-grid, which the CM5's internal plain-crystal\nRTC cannot; the CM5 VBAT pin is left unconnected. CR2032 in a mechanical\nholder, two-minute replaceable per the Ch7 serviceability requirement."
+    (at 45 70 0)
+    (effects (font (size 1.9 1.9)) (justify left))
+    (uuid "70fc0a52-17c3-429d-89cd-cd5c04aa2918")
+  )
+  (text "GPS UART -> CM5 UART2 (GPIO4/5; Pi-5/RP1 naming); PPS -> CM5 GPIO18 (pps-gpio overlay).\nGPS disciplines the clock in software (gpsd + chrony) — proven on the Phase 0\nspike before this board is ordered."
+    (at 45 85 0)
+    (effects (font (size 1.7 1.7)) (justify left))
+    (uuid "f222424d-2a87-49af-9803-1aebc1f57b6e")
+  )
+)

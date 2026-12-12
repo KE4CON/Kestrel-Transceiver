@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "kestrel")(type "KiCad")(uri "${KIPRJMOD}/../lib/kestrel.pretty")(options "")(descr "Kestrel project-local footprints"))
+  (lib (name "cm5io-vendor")(type "KiCad")(uri "${KIPRJMOD}/../vendor/cm5io-rev2/CM5IO.pretty")(options "")(descr "CM5 IO Board rev 2 footprints (read-only)"))
+)

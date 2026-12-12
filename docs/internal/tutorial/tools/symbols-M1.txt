@@ -1,0 +1,63 @@
+# Chapter M1 symbols: label<TAB>regex against the Markdown source
+equals	\(=\)|(?<= )=(?= )
+plus	\+, "plus"|(?<= )\+(?= )
+minus	−
+times sign	×
+raised dot	·
+side by side	\*ab\*
+a	(?<!\*)\*a\*(?!\*)
+b	(?<!\*)\*b\*(?!\*)
+divide sign	÷
+slash	/ \(a slash\)|(?<= )/(?= )
+subscript	<sub>
+superscript	<sup>
+m	(?<!\*)\*m\*(?!\*)
+s	(?<!\*)\*s\*(?!\*|\()
+f	(?<!\*)\*f\*(?!\*|<sub>)
+M	(?<!\*)\*M\*(?!\*)
+f_s	\*f\*<sub>s</sub>
+f_max	\*f\*<sub>max</sub>
+f_c	\*f\*<sub>c</sub>
+P_dBm	\*P\*<sub>dBm</sub>
+approx	≈
+not equal	≠
+less than	&lt;
+greater than	&gt;
+less or equal	≤
+greater or equal	≥
+plus-minus	±
+proportional	∝
+double arrow	⇒
+negative exponent	<sup>−
+square root	√
+fractional exponent	<sup>1/2</sup>
+E notation	E−23
+micro	µ
+s(t)	\*s\*\(\*t\*\)
+t	(?<!\*)\*t\*(?!\*)
+log	(?<![A-Za-z])log(?![A-Za-z])
+sin	(?<![A-Za-z])sin(?![A-Za-z])
+cos	(?<![A-Za-z])cos(?![A-Za-z])
+ceiling	⌈
+floor	⌊
+pi	π
+degrees	°
+radian	(?<![A-Za-z])rad(?![A-Za-z])
+v(t)	\*v\*\(\*t\*\)
+omega	ω
+e	(?<!\*)\*e\*(?!\*)
+lambda	λ
+Delta	Δ
+phi	φ
+theta	θ
+tau	τ
+sigma	σ
+Sigma	Σ
+Omega	Ω
+c	(?<!\*)\*c\*(?!\*)
+n	(?<!\*)\*n\*(?!\*)
+j	(?<!\*)\*j\*(?!\*)
+P	(?<!\*)\*P\*(?!\*|<sub>)
+V	(?<!\*)\*V\*(?!\*)
+R	(?<!\*)\*R\*(?!\*)
+absolute value bars	[|]−5[|]

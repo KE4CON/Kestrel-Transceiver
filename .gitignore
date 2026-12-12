@@ -1,0 +1,69 @@
+# ---- .NET ----
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+.vs/
+artifacts/
+[Dd]ebug/
+[Rr]elease/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+
+# ---- RP2350 / CMake firmware builds ----
+firmware/**/build/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.map
+
+# ---- Python (docs pipeline) ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- docs build intermediates ----
+docs/**/_pass1.pdf
+docs/**/_stamped.pdf
+docs/**/*-print.html
+~$*.docx
+
+# ---- KiCad ----
+*-backups/
+*.kicad_prl
+*.kicad_pro.bak
+*.kicad_sch.bak
+*.kicad_pcb.bak
+*.net
+fp-info-cache
+*.lck
+
+# ---- OS ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+docs/internal/k9hz-board-order.pdf
+hardware/kicad/board5-compute-carrier/CM5IO.3dshapes/
+
+# verify_board.py temp output
+hardware/kicad/**/*.drc.json
+hardware/kicad/**/*.erc.json
+hardware/kicad/**/*.sync.net
+
+# ---- Other people's design files: local copies only, never published (2026-12-12) ----
+hardware/kicad/vendor/cm5io-rev2/*
+!hardware/kicad/vendor/cm5io-rev2/PROVENANCE.md
+!hardware/kicad/vendor/cm5io-rev2/fp-lib-table
+!hardware/kicad/vendor/cm5io-rev2/sym-lib-table
+hardware/vendor-gerbers/**/*.zip
+hardware/vendor-boms/*.xlsx
+hardware/vendor-boms/*.csv
+hardware/vendor-boms/consolidated-boms.md
+hardware/Kestrel_V12.6_Component_BOM.xlsx
+docs/published/Kestrel_V12.6_Component_BOMs.pdf

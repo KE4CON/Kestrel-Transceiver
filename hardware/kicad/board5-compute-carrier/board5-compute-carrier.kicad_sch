@@ -1,0 +1,538 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "e640b2c4-0b48-4ef8-8659-4777defd2d69")
+	(paper "A3")
+	(title_block
+		(title "Board 5 — Compute Carrier")
+		(date "2026-08-27")
+		(rev "0.1")
+		(company "Kestrel — KE4CON")
+		(comment 1 "Kestrel Strategy Chapter 8; interface contract Chapter 6; EMC Chapter 7")
+		(comment 2 "Schematic scaffolding generated 2026-08-27; content drawn in the KiCad GUI against the Strategy requirement tables.")
+	)
+	(lib_symbols)
+	(text "Two high-density connectors (fab-assembled)"
+		(exclude_from_sim no)
+		(at 30.48 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "13e72c47-f56b-4d63-8535-3894fdce75b8")
+	)
+	(text "USB-C gadget (CAT) + USB-C host w/ current limit"
+		(exclude_from_sim no)
+		(at 119.38 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "78613a4a-5b16-4a6a-b37f-e9b66dbc6c3d")
+	)
+	(text "Pico 2 castellated footprint (+ header option, Q5)"
+		(exclude_from_sim no)
+		(at 30.48 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "81e60aa6-bf0d-49e6-8822-5457ac924656")
+	)
+	(text "Shielded FFC: BCLK/FSYNC/SD_RX/SD_TX/RESET_n slaved "
+		(exclude_from_sim no)
+		(at 30.48 165.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8b897036-fcb2-40d1-916a-6ed411018ac1")
+	)
+	(text "13V8_DIG in; TPS54560B x2 at 840 kHz"
+		(exclude_from_sim no)
+		(at 30.48 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cd70b75c-1ab7-4bc3-bd21-b4093dee5506")
+	)
+	(text "GPS module + bulkhead SMA + bias injection + 1575.42"
+		(exclude_from_sim no)
+		(at 119.38 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d0f382dc-8ba4-46a4-b83b-f9dcd1286892")
+	)
+	(sheet
+		(at 119.38 40.64)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "24cc1d5c-07a9-4f86-b672-dfe984630944")
+		(property "Sheetname" "Rear I/O"
+			(at 119.38 39.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "05_rear_io.kicad_sch"
+			(at 119.38 61.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 40.64)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "69c18e71-58bd-4970-9118-16f62a644b8e")
+		(property "Sheetname" "Power & Point-of-Load"
+			(at 30.48 39.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_power_pol.kicad_sch"
+			(at 30.48 61.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 119.38 73.66)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "6fd76efa-e882-4936-93bf-9473a092fe2d")
+		(property "Sheetname" "Timing: GPS + RTC"
+			(at 119.38 72.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "06_timing_gps_rtc.kicad_sch"
+			(at 119.38 94.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 73.66)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8df16980-79f5-4a9d-87a5-165870500252")
+		(property "Sheetname" "CM5 Module"
+			(at 30.48 72.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_cm5_module.kicad_sch"
+			(at 30.48 94.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 139.7)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "91046390-71ba-4c22-976c-af3b404d1f62")
+		(property "Sheetname" "Interface A (to Board 4)"
+			(at 30.48 139 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_interface_a.kicad_sch"
+			(at 30.48 160.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 106.68)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d580a172-51db-4899-8824-170822274832")
+		(property "Sheetname" "Pico 2 / RP2350 Real-Time"
+			(at 30.48 105.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_pico2_rt.kicad_sch"
+			(at 30.48 127.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 119.38 106.68)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "24ffcc2e-06c7-4372-b7da-ec28cb02964e")
+		(property "Sheetname" "CM5 IO Board Interconnect"
+			(at 119.38 105.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "07_cm5_io_interconnect.kicad_sch"
+			(at 119.38 127.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 119.38 139.7)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9f1c9c3e-9c2c-4b7b-9a1a-1a2b3c4d5e6f")
+		(property "Sheetname" "USB-C Host Port"
+			(at 119.38 139 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "08_usb_host.kicad_sch"
+			(at 119.38 160.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 40.64)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3a7b1c2d-4e5f-6789-abcd-ef0123456789")
+		(property "Sheetname" "USB-C CAT Gadget Port"
+			(at 208.28 39.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "09_usb_cat_gadget.kicad_sch"
+			(at 208.28 61.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 73.66)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7c3e9a1b-2d4f-4e8a-9b1c-5f6a7d8e9c0b")
+		(property "Sheetname" "USB-C PD Source (TPS25751D)"
+			(at 208.28 72.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "10_usb_pd_source.kicad_sch"
+			(at 208.28 94.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board5-compute-carrier"
+				(path "/e640b2c4-0b48-4ef8-8659-4777defd2d69"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

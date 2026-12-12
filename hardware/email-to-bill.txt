@@ -1,0 +1,56 @@
+Subject: Bare board order - T41 V12.6 + K9HZ modules (before your trip)
+
+Hi Bill,
+
+I'd like to order the following bare boards before you leave on your trip.
+I have the AI6YM complete kit here already, so several of these are spares
+and boards for a second experimental build. All bare boards - I'll populate
+them myself.
+
+T41 V12 boards:
+  2 x T41 RF board (V012.8 or whatever revision you currently stock)
+  1 x T41 main board V012.6
+  2 x T41 BPF filter board
+  1 x Si5351A-B-GM oscillator daughterboard (the dual-VFO second oscillator)
+  1 x Dual PE4312 attenuator daughterboard
+  1 x Single PE4312 attenuator daughterboard
+  2 x Display driver adapter board (V2.00 - variant per your advice, see
+      question 3 below)
+  1 x Si5340 oscillator daughterboard
+  1 x Second receiver adapter V12.6 (if available)
+
+K9HZ modules:
+  1 x 100W LPF filter board (the 100 W variant)
+  1 x LPF control board
+  1 x LPF T/R carrier board
+  2 x Front panel switch matrix board
+  4 x Dual encoder board
+  1 x 100W PA board, RD100HHF1 version
+  1 x 100W PA temperature monitor board
+  1 x 20W PA board
+  1 x PIN diode T/R switch board
+  1 x Digital attenuator board (only if you have them on hand)
+
+A few questions with the order:
+
+1. On the current RF board revision - are the PE4312 attenuators integrated
+   on the board now, or do I still need the attenuator daughterboards?
+
+2. The RD100HHF1 version of the 100W PA - is that the current design, and
+   what supply rail does it assume (13.8 V?).
+
+3. Displays: my eyes aren't what they used to be and I'd like a larger
+   screen. Will the V12.6 display chain drive the 7-inch EastRising RA8875
+   panel (same 800x480 resolution as the 5-inch)? If so, which display
+   driver board variant (3.3V or 3.3&5V) and which panel interface option
+   should I order from BuyDisplay?
+
+4. Is there anything builders typically forget to order that I should add
+   while you're still reachable?
+
+5. What's the total including shipping, and how would you like payment?
+
+Thanks very much, and enjoy the time away.
+
+73,
+James, KE4CON

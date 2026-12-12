@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kestrel Board Layout</title>
+<style>
+  @page { size: Letter; margin: 15mm 15mm 18mm 15mm; }
+  *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  :root{
+    --navy:#0F2A4A; --blue:#1A56A0; --gold:#C8961E; --red:#C0392B; --muted:#6B7E91;
+    --ink:#1A1A1A; --ink-soft:#4A4A4A; --panel:#F0F4F8; --panel-2:#EBF3FB;
+    --border:#C7D3E0; --bg:#FFFFFF; --surface:#FFFFFF;
+    --zoneD:#1A56A0; --zoneD-bg:#E7F0FA;
+    --zoneA:#166434; --zoneA-bg:#E4F5EA;
+    --zoneP:#C8961E; --zoneP-bg:#FBF2E0;
+    --zoneU:#6B7E91; --zoneU-bg:#EEF1F4;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Carlito","Calibri",Candara,"Segoe UI",sans-serif; line-height:1.5; font-size:10.5pt; }
+  .mono{ font-family:ui-monospace,"Cascadia Mono","Consolas","Liberation Mono",monospace; }
+  .sheet{ max-width:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14mm; }
+  .figure { break-inside: avoid; }
+
+  .banner{ background:var(--navy); color:#fff; border-radius:4px; padding:9mm 11mm; display:flex; flex-direction:column; gap:2mm; }
+  .banner .kicker{ font-family:ui-monospace,monospace; font-size:8.5pt; letter-spacing:0.12em; text-transform:uppercase; color:#B9CBE4; }
+  .banner h1{ margin:1mm 0 0; font-size:20pt; font-weight:700; }
+  .banner .rule{ width:16mm; height:1mm; background:var(--gold); border-radius:1px; margin:3mm 0 1mm; }
+  .banner p{ margin:0; color:#D7E2F0; font-size:10pt; max-width:80ch; }
+
+  .status-row{ display:flex; gap:3mm; flex-wrap:wrap; }
+  .status-chip{ font-family:ui-monospace,monospace; font-size:8pt; letter-spacing:0.05em; text-transform:uppercase;
+    padding:1.5mm 3mm; border-radius:20px; border:0.3mm solid var(--border); color:var(--ink-soft); background:var(--panel); }
+  .status-chip.warn{ color:#75530A; border-color:var(--gold); background:#FFF8E6; }
+
+  .figure{ background:var(--surface); border:0.3mm solid var(--border); border-radius:3mm; overflow:hidden; }
+  .figure-head{ padding:6mm 7mm 4mm; border-bottom:0.3mm solid var(--border); }
+  .figure-head .fig-label{ font-family:ui-monospace,monospace; font-size:8pt; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue); }
+  .figure-head h2{ margin:1mm 0 1.5mm; font-size:14.5pt; font-weight:700; color:var(--navy); }
+  .figure-head .sub{ margin:0; font-size:9.5pt; color:var(--ink-soft); max-width:90ch; }
+  .figure-body{ padding:6mm 7mm 7mm; display:flex; flex-direction:column; gap:5mm; }
+  .diagram-wrap{ display:flex; justify-content:center; background:var(--panel); border:0.3mm solid var(--border); border-radius:2mm; padding:4mm; }
+  .diagram-wrap svg{ display:block; width:100%; height:auto; }
+
+  .callout{ border:0.3mm solid var(--border); border-left:1.2mm solid var(--muted); background:var(--panel-2);
+    border-radius:0 2mm 2mm 0; padding:3mm 4.5mm; font-size:9.5pt; color:var(--ink-soft); break-inside:avoid; }
+  .callout.caution{ border-left-color:var(--gold); background:#FFF8E6; }
+  .callout .k{ font-family:ui-monospace,monospace; font-size:7.5pt; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; color:var(--ink); margin-right:2mm; }
+  .callout.caution .k{ color:#75530A; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:5mm; font-size:9pt; color:var(--ink-soft); }
+  .legend-item{ display:flex; align-items:center; gap:2mm; }
+  .swatch{ width:3mm; height:3mm; border-radius:1mm; flex:none; }
+
+  table{ width:100%; border-collapse:collapse; font-size:9pt; }
+  caption{ text-align:left; font-size:8pt; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); font-family:ui-monospace,monospace; margin-bottom:2mm; }
+  th,td{ text-align:left; padding:2mm 3mm; border-bottom:0.2mm solid var(--border); }
+  th{ font-family:ui-monospace,monospace; font-size:7.5pt; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); font-weight:600; background:var(--panel); }
+  td.num{ font-family:ui-monospace,monospace; }
+  tr:last-child td{ border-bottom:none; }
+  .flag{ font-family:ui-monospace,monospace; font-size:7pt; padding:0.4mm 1.5mm; border-radius:1mm; letter-spacing:.03em; }
+  .flag.known{ background:var(--zoneA-bg); color:var(--zoneA); }
+  .flag.est{ background:#FFF8E6; color:#75530A; }
+
+  .dims{ display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+  .dim-tile{ background:var(--panel); border:0.3mm solid var(--border); border-radius:2mm; padding:3.5mm 4mm; text-align:center; }
+  .dim-tile .num{ font-family:ui-monospace,monospace; font-size:15pt; font-weight:600; color:var(--navy); }
+  .dim-tile .lbl{ font-size:8pt; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-top:0.5mm; }
+
+  .foot{ font-size:8pt; color:var(--muted); text-align:center; padding-top:2mm; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="banner">
+    <div class="kicker">Kestrel &middot; Hardware &middot; Working Sketch</div>
+    <h1>Board-Level Shield Cans &amp; First-Pass Chassis Layout</h1>
+    <div class="rule"></div>
+    <p>Two things the owner asked to see, not just read: how the SMT shield can over board 5 actually goes together, and a napkin top-down layout checking whether nine boards fit the enclosure envelope this project estimated back on 2026-08-18.</p>
+  </div>
+
+  <div class="status-row">
+    <span class="status-chip">Rev 0.5 &middot; 2026-08-19</span>
+    <span class="status-chip warn">First-pass sketch &mdash; not a layout for fabrication</span>
+    <span class="status-chip">Feeds Strategy Rev 1.34, Chapter 7 &sect;3, open question E1</span>
+  </div>
+
+  <div class="figure">
+    <div class="figure-head">
+      <div class="fig-label">Figure 1</div>
+      <h2>How the board-level shield can mounts</h2>
+      <p class="sub">Board 5's shield over the CM5 + RP2350 module and the fast digital traces between them &mdash; a stock two-piece part, not a hand-fabricated box. Cross-section, not to scale.</p>
+    </div>
+    <div class="figure-body">
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 860 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exploded cross section of a board-level shield can showing the fence soldered to the PCB and the lid pressing on afterward">
+          <defs>
+            <marker id="arrowM" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#6B7E91"></path>
+            </marker>
+          </defs>
+          <text x="30" y="34" class="mono" font-size="12" letter-spacing="1.5" fill="#1A56A0">STEP 1 — FENCE SOLDERS DOWN</text>
+          <text x="30" y="52" font-size="12.5" fill="#4A4A4A">Same reflow / hand-solder pass as every other part on the board</text>
+
+          <rect x="60" y="230" width="330" height="20" fill="#166434" opacity="0.28" stroke="#166434" stroke-width="1.5"></rect>
+          <text x="230" y="266" font-size="11.5" fill="#4A4A4A" text-anchor="middle">Board 5 PCB (6-layer)</text>
+
+          <g stroke="#6B7E91" stroke-width="2">
+            <line x1="95" y1="230" x2="95" y2="216"></line>
+            <line x1="120" y1="230" x2="120" y2="216"></line>
+            <line x1="330" y1="230" x2="330" y2="216"></line>
+            <line x1="355" y1="230" x2="355" y2="216"></line>
+          </g>
+          <text x="95" y="210" font-size="10" fill="#6B7E91" text-anchor="middle">via</text>
+          <text x="355" y="210" font-size="10" fill="#6B7E91" text-anchor="middle">via</text>
+
+          <rect x="85" y="222" width="26" height="8" rx="1.5" fill="#C8961E"></rect>
+          <rect x="345" y="222" width="26" height="8" rx="1.5" fill="#C8961E"></rect>
+
+          <rect x="90" y="130" width="16" height="100" fill="#0F2A4A" opacity="0.85"></rect>
+          <rect x="344" y="130" width="16" height="100" fill="#0F2A4A" opacity="0.85"></rect>
+          <path d="M90,230 l-8,6 h16 z" fill="#0F2A4A" opacity="0.85"></path>
+          <path d="M360,230 l-8,6 h16 z" fill="#0F2A4A" opacity="0.85"></path>
+          <rect x="86" y="150" width="8" height="10" rx="2" fill="#0F2A4A"></rect>
+          <rect x="356" y="150" width="8" height="10" rx="2" fill="#0F2A4A"></rect>
+
+          <text x="230" y="120" font-size="12" fill="#0F2A4A" text-anchor="middle" font-weight="700">stamped-metal fence (nickel silver)</text>
+          <text x="230" y="288" font-size="10.5" fill="#6B7E91" text-anchor="middle">encloses: CM5 connector footprint, Pico 2 module, DDR-adjacent traces</text>
+          <text x="230" y="306" font-size="10.5" fill="#6B7E91" text-anchor="middle">solder pads: 0.5&ndash;1.0 mm, backed by a ground-via ring</text>
+
+          <text x="470" y="34" class="mono" font-size="12" letter-spacing="1.5" fill="#1A56A0">STEP 2 — LID PRESSES ON</text>
+          <text x="470" y="52" font-size="12.5" fill="#4A4A4A">No solder &mdash; spring tabs grip the fence, pops off for rework</text>
+
+          <rect x="470" y="230" width="330" height="20" fill="#166434" opacity="0.28" stroke="#166434" stroke-width="1.5"></rect>
+          <rect x="500" y="130" width="16" height="100" fill="#0F2A4A" opacity="0.85"></rect>
+          <rect x="754" y="130" width="16" height="100" fill="#0F2A4A" opacity="0.85"></rect>
+          <rect x="496" y="150" width="8" height="10" rx="2" fill="#0F2A4A"></rect>
+          <rect x="766" y="150" width="8" height="10" rx="2" fill="#0F2A4A"></rect>
+
+          <rect x="486" y="70" width="298" height="14" rx="2" fill="#C8961E"></rect>
+          <path d="M496,84 q6,10 0,20" fill="none" stroke="#C8961E" stroke-width="3"></path>
+          <path d="M774,84 q-6,10 0,20" fill="none" stroke="#C8961E" stroke-width="3"></path>
+          <text x="635" y="65" font-size="12" fill="#C8961E" text-anchor="middle" font-weight="700">lid (spring-tab edges)</text>
+
+          <line x1="635" y1="88" x2="635" y2="126" stroke="#6B7E91" stroke-width="2" marker-end="url(#arrowM)"></line>
+          <text x="650" y="110" font-size="11" fill="#6B7E91">firm press, snaps down</text>
+
+          <text x="635" y="270" font-size="10.5" fill="#6B7E91" text-anchor="middle">closed Faraday cage &mdash; pops off with a small pry tool to probe underneath</text>
+        </svg>
+      </div>
+      <div class="callout">
+        <span class="k">Verified</span>Two-piece board-level shield: a permanent soldered fence (0.5&ndash;1.0&nbsp;mm pads backed by a ground-via ring) plus a removable snap/clip-on lid, the standard construction sold by Laird, W&uuml;rth, TE, and others &mdash; checked against real vendor documentation rather than assumed, since this is the "bought part, not hand-fabrication" piece the EMC design already calls for.
+      </div>
+    </div>
+  </div>
+
+  <div class="figure">
+    <div class="figure-head">
+      <div class="fig-label">Figure 2</div>
+      <h2>Revised layout: a three-tier stack, PA on its own level</h2>
+      <p class="sub">The owner's own suggestion: trade a little more height for less width by giving board 1 its own level instead of a floor-space column, still bolted to the lid for its heatsink. Verified against Apache Labs' ANAN-100D as the precedent for the two shield plates this now needs.</p>
+    </div>
+    <div class="figure-body">
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 900 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side cross section of a three tier board stack: enclosure lid, a PA-only tier, a shield plate, the RF and LPF middle deck, a second shield plate, the digital bottom deck, and a removable case floor service panel">
+          <text x="40" y="26" class="mono" font-size="12" letter-spacing="1.5" fill="#1A56A0">SIDE VIEW &mdash; CROSS SECTION</text>
+          <text x="40" y="44" font-size="12" fill="#4A4A4A">Not to scale; heights are illustrative, not yet quantified</text>
+
+          <rect x="90" y="80" width="680" height="14" rx="2" fill="#C8961E"></rect>
+          <text x="430" y="110" text-anchor="middle" font-size="11.5" fill="#4A4A4A">enclosure lid &mdash; PA output devices bolt through here, no separate heatsink module</text>
+
+          <rect x="280" y="124" width="300" height="32" rx="3" fill="#FBF2E0" stroke="#C8961E" stroke-width="1.5"></rect>
+          <text x="430" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#75530A">PA TIER &mdash; BOARD 1 ONLY</text>
+          <text x="430" y="176" text-anchor="middle" font-size="11" fill="#4A4A4A">Smaller footprint than the decks below &mdash; no longer a floor-space column</text>
+
+          <line x1="320" y1="190" x2="320" y2="222" stroke="#6B7E91" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <line x1="540" y1="190" x2="540" y2="222" stroke="#6B7E91" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <text x="430" y="208" text-anchor="middle" font-size="11" fill="#6B7E91">clearance, standoffs at each corner</text>
+
+          <rect x="70" y="222" width="720" height="10" rx="1" fill="#6B7E91"></rect>
+          <text x="430" y="250" text-anchor="middle" font-size="11.5" fill="#4A4A4A">shield plate 2 &mdash; Zone A vs. Zone P (new, reoriented from a lateral wall to this)</text>
+
+          <line x1="160" y1="264" x2="160" y2="296" stroke="#6B7E91" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <line x1="700" y1="264" x2="700" y2="296" stroke="#6B7E91" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <text x="430" y="282" text-anchor="middle" font-size="11" fill="#6B7E91">clearance, standoffs at each corner</text>
+
+          <rect x="90" y="296" width="680" height="44" rx="3" fill="#E4F5EA" stroke="#166434" stroke-width="1.5"></rect>
+          <text x="430" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#166434">MIDDLE DECK &mdash; ZONE A + ZONE P</text>
+          <text x="430" y="368" text-anchor="middle" font-size="11" fill="#4A4A4A">Bd 2a&ndash;2c (LPF) &middot; Bd 3&ndash;4 (RF) &middot; Bd 9 (ATU) &mdash; no more PA column</text>
+
+          <line x1="160" y1="382" x2="160" y2="414" stroke="#6B7E91" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <line x1="700" y1="382" x2="700" y2="414" stroke="#6B7E91" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <text x="430" y="400" text-anchor="middle" font-size="11" fill="#6B7E91">clearance, standoffs at each corner</text>
+
+          <rect x="70" y="414" width="720" height="10" rx="1" fill="#6B7E91"></rect>
+          <text x="430" y="442" text-anchor="middle" font-size="11.5" fill="#4A4A4A">shield plate 1 &mdash; Zone D vs. RF/PA (unchanged, verified: ANAN-100D)</text>
+
+          <line x1="160" y1="456" x2="160" y2="488" stroke="#6B7E91" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <line x1="700" y1="456" x2="700" y2="488" stroke="#6B7E91" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <text x="430" y="474" text-anchor="middle" font-size="11" fill="#6B7E91">clearance, standoffs at each corner</text>
+
+          <rect x="90" y="488" width="680" height="44" rx="3" fill="#E7F0FA" stroke="#1A56A0" stroke-width="1.5"></rect>
+          <text x="430" y="514" text-anchor="middle" font-size="13" font-weight="700" fill="#1A56A0">BOTTOM DECK &mdash; ZONE D + BD 8</text>
+          <text x="430" y="560" text-anchor="middle" font-size="11" fill="#4A4A4A">Bd 5 (compute) &middot; Bd 6 (display) &middot; Bd 7 (panel) &middot; Bd 8 (power)</text>
+
+          <rect x="90" y="574" width="680" height="14" rx="2" fill="#0F2A4A" stroke="#C8961E" stroke-width="2" stroke-dasharray="6 4"></rect>
+          <path d="M420,596 l10,14 l10,-14" fill="none" stroke="#C8961E" stroke-width="2.5"></path>
+          <text x="430" y="632" text-anchor="middle" font-size="11.5" fill="#75530A" font-weight="700">case floor &mdash; removable service panel, reaches Bd 5 from underneath</text>
+
+          <line x1="810" y1="80" x2="810" y2="588" stroke="#6B7E91" stroke-width="1"></line>
+          <text x="826" y="334" text-anchor="middle" font-size="11" fill="#6B7E91" transform="rotate(-90 826 334)">height not yet quantified &mdash; see callout</text>
+        </svg>
+      </div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top down floor plans of the bottom digital deck and the middle RF and LPF deck, plus a small separate PA tier shown on its own level">
+          <text x="170" y="30" text-anchor="middle" class="mono" font-size="11" fill="#1A56A0" letter-spacing="0.6">BOTTOM DECK &mdash; ZONE D + BD 8</text>
+          <rect x="48" y="48" width="228" height="228" rx="4" fill="none" stroke="#1A56A0" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+
+          <rect x="60" y="60" width="98" height="98" rx="3" fill="#E7F0FA" stroke="#1A56A0"></rect>
+          <text x="109" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Bd 7</text>
+          <text x="109" y="116" text-anchor="middle" font-size="10" fill="#4A4A4A">Front panel</text>
+
+          <rect x="166" y="60" width="98" height="98" rx="3" fill="#E7F0FA" stroke="#1A56A0"></rect>
+          <text x="215" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Bd 6</text>
+          <text x="215" y="116" text-anchor="middle" font-size="10" fill="#4A4A4A">Display</text>
+
+          <rect x="60" y="166" width="98" height="98" rx="3" fill="#E7F0FA" stroke="#1A56A0"></rect>
+          <text x="109" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Board 5</text>
+          <text x="109" y="222" text-anchor="middle" font-size="10" fill="#4A4A4A">Compute carrier</text>
+
+          <rect x="166" y="166" width="98" height="98" rx="3" fill="#EEF1F4" stroke="#6B7E91"></rect>
+          <text x="215" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Bd 8</text>
+          <text x="215" y="222" text-anchor="middle" font-size="10" fill="#4A4A4A">Power supervisor</text>
+
+          <text x="495" y="30" text-anchor="middle" class="mono" font-size="11" fill="#166434" letter-spacing="0.6">MIDDLE DECK &mdash; ZONE A + ZONE P</text>
+          <rect x="328" y="48" width="334" height="228" rx="4" fill="none" stroke="#166434" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+
+          <rect x="340" y="60" width="98" height="98" rx="3" fill="#E4F5EA" stroke="#166434"></rect>
+          <text x="389" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Bd 3</text>
+          <text x="389" y="116" text-anchor="middle" font-size="10" fill="#4A4A4A">BPF</text>
+
+          <rect x="448" y="60" width="98" height="98" rx="3" fill="#E4F5EA" stroke="#166434"></rect>
+          <text x="497" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Bd 4</text>
+          <text x="497" y="116" text-anchor="middle" font-size="10" fill="#4A4A4A">RF + codec</text>
+
+          <rect x="556" y="60" width="98" height="98" rx="3" fill="#EEF1F4" stroke="#6B7E91"></rect>
+          <text x="605" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Bd 9</text>
+          <text x="605" y="116" text-anchor="middle" font-size="10" fill="#4A4A4A">ATU</text>
+
+          <rect x="340" y="168" width="98" height="98" rx="3" fill="#FBF2E0" stroke="#C8961E"></rect>
+          <text x="389" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Bd 2a</text>
+          <text x="389" y="224" text-anchor="middle" font-size="10" fill="#4A4A4A">LPF filter</text>
+
+          <rect x="448" y="168" width="98" height="98" rx="3" fill="#FBF2E0" stroke="#C8961E"></rect>
+          <text x="497" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Bd 2b</text>
+          <text x="497" y="224" text-anchor="middle" font-size="10" fill="#4A4A4A">LPF control</text>
+
+          <rect x="556" y="168" width="98" height="98" rx="3" fill="#FBF2E0" stroke="#C8961E"></rect>
+          <text x="605" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Bd 2c</text>
+          <text x="605" y="224" text-anchor="middle" font-size="10" fill="#4A4A4A">TR carrier</text>
+
+          <text x="757" y="30" text-anchor="middle" class="mono" font-size="10.5" fill="#75530A" letter-spacing="0.4">PA TIER &mdash; OWN LEVEL, ABOVE</text>
+          <rect x="700" y="48" width="122" height="228" rx="4" fill="none" stroke="#C8961E" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+          <rect x="712" y="79" width="98" height="166" rx="3" fill="#FBF2E0" stroke="#C8961E" stroke-width="1.5"></rect>
+          <text x="761" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Board 1</text>
+          <text x="761" y="172" text-anchor="middle" font-size="10" fill="#4A4A4A">100 W PA</text>
+          <text x="761" y="188" text-anchor="middle" font-size="10" fill="#4A4A4A">bolted to lid</text>
+
+          <text x="450" y="298" text-anchor="middle" font-size="11" fill="#6B7E91">Each level is sized to its own boards only &mdash; connected level-to-level by cable (Rev 1.28), not a backplane. Zone A vs. Zone P now separated by shield plate 2 (side view), not a wall on this floor.</text>
+        </svg>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="swatch" style="background:#1A56A0"></span>Zone D &mdash; digital island</div>
+        <div class="legend-item"><span class="swatch" style="background:#166434"></span>Zone A &mdash; RF compartment</div>
+        <div class="legend-item"><span class="swatch" style="background:#C8961E"></span>Zone P &mdash; power compartment</div>
+        <div class="legend-item"><span class="swatch" style="background:#6B7E91"></span>Not yet assigned a zone</div>
+      </div>
+
+      <div class="dims">
+        <div class="dim-tile"><div class="num">13.6&Prime;</div><div class="lbl">Width &middot; 345&nbsp;mm</div></div>
+        <div class="dim-tile"><div class="num">9.1&Prime;</div><div class="lbl">Depth &middot; 230&nbsp;mm</div></div>
+        <div class="dim-tile"><div class="num">&ge;4.7&Prime;</div><div class="lbl">Height &middot; not yet quantified</div></div>
+      </div>
+
+      <table>
+        <caption>Board footprints used in this sketch</caption>
+        <thead>
+          <tr><th>Board</th><th>Assumed size</th><th>Basis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2, 3, 4, 5, 6, 7, 8</td><td class="num">100 &times; 100 mm</td><td><span class="flag known">STATED</span> hardware/README.md board-set table</td></tr>
+          <tr><td>1 (100 W PA)</td><td class="num">&asymp; 100 &times; 160 mm</td><td><span class="flag est">ESTIMATE</span> heatsink-mounted, no real board exists yet</td></tr>
+          <tr><td>2 (LPF module)</td><td class="num">3 &times; 100 &times; 100 mm</td><td><span class="flag known">STATED</span> filter + control + TR carrier, k9hz-board-order.md</td></tr>
+          <tr><td>9 (ATU)</td><td class="num">&asymp; 100 &times; 100 mm</td><td><span class="flag est">ESTIMATE</span> new board, no layout yet</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <span class="k">Verified</span> Apache Labs' ANAN-100D (a shipped, mass-market openHPSDR-based transceiver) is built on exactly this pattern: RF/PA board fixed at the top with its final transistors bolted to the case lid as the heatsink, digital control board on a sliding base plate at the bottom, and nothing between the two levels but a plain grounded sheet-metal shield plate with cable cutouts &mdash; no gasket, no fancy shield-can hardware. The two levels connect by discrete cables (coax, ribbon, a Molex power lead), not a backplane. openHPSDR's own original reference design (the Pandora card-cage with a DIN41612 backplane) was more elaborate and is exactly what Apache Labs moved away from for their real shipping product &mdash; the simpler two-plate-and-cables approach is the more mature, tested-at-volume one, and it is also the one that fits Kestrel's existing decisions (horizontal mounting, Rev 1.29; cable-based interconnect, Rev 1.28) rather than fighting them.
+      </div>
+
+      <div class="callout">
+        <span class="k">Now resolved, not just flagged</span>
+        The two-tier version left <strong>Zone A vs. Zone P</strong> unsolved &mdash; the PA's own leakage into the receiver next to it, a different problem from the Zone D/RF-PA boundary the first shield plate handles. Giving board 1 its own tier resolves it as a side effect: <strong>shield plate 2</strong> now sits between the PA tier and the middle deck, doing double duty as both "get board 1 off the floor plan" and "the still-needed Zone A/Zone P separation," just reoriented from a lateral wall to a horizontal plate. One open item closes for free.
+      </div>
+
+      <div class="callout caution">
+        <span class="k">Reads as a finding</span>
+        <strong>Width: confident, &asymp;345&nbsp;mm (13.6&Prime;)</strong>, down from &asymp;440&nbsp;mm (17.3&Prime;) &mdash; solid board-count arithmetic, not a guess: with board 1 off the floor plan, the middle deck's own 3-column width (&asymp;316&nbsp;mm) becomes the driver instead. Depth is unchanged at &asymp;230&nbsp;mm (9.1&Prime;). <strong>Height: deliberately left unquantified.</strong> The earlier "2&ndash;3 inches taller" estimate turned out to be reasoning from this diagram's own illustrative exploded-view gaps, not real mechanical clearances &mdash; the same mistake that produced the wrong 95&nbsp;mm figure corrected earlier. A tighter pass with realistic standoff gaps suggests the real number could be much smaller than 2&ndash;3&Prime;, possibly close to the display-driven 120&nbsp;mm floor already in place &mdash; but board 1 has no real layout yet, so this stays an open question rather than another guess dressed up as a figure. The owner has said 5&ndash;6&Prime; is acceptable if it comes to that, which takes the pressure off finding a tight minimum before board 1 exists.
+      </div>
+
+      <div class="callout">
+        <span class="k">Decided</span>
+        Stacking cuts both ways for service access: it helps the PA (now the most reachable board, right under the lid &mdash; a real win, since output transistors are a common field failure) and hurts board 5 worst of all (now buried under two shield plates and the whole middle deck, despite needing routine access &mdash; eMMC reflash, USB debug, module reseating). <strong>The case's exterior bottom panel is now a removable service panel</strong>, separate from the internal shield-plate stack &mdash; shown dashed in the side view above, with the arrow marking that it opens from underneath. Board 5 already mounts on standoffs above this floor (Rev 1.29), so this reaches it directly without touching the PA or RF/LPF tiers at all. Cheaper than ANAN's own answer (rail-mounted sliding plates) and consistent with this project's buildability rule &mdash; one extra removable panel, not a rail system. Fastener count and gasket run wait on real board depths, same as the rest of the drawing; board 5/8 connectors should favor facing down, toward this panel, once real layout exists.
+      </div>
+    </div>
+  </div>
+
+  <div class="figure">
+    <div class="figure-head">
+      <div class="fig-label">Figure 3</div>
+      <h2>Isometric exploded view &mdash; every metal separation</h2>
+      <p class="sub">The three-tier stack from Figure 2, pulled apart along its vertical axis so each physical layer is visible on its own. Not to scale; the point is which pieces are metal vs. board.</p>
+    </div>
+    <div class="figure-body">
+      <div class="diagram-wrap">
+        <svg viewBox="350 -128 930 903" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric exploded view of the three tier board stack showing every metal separation, including the PA on its own level">
+          <text x="370" y="-98" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.5" fill="#1A56A0">ISOMETRIC EXPLODED VIEW &mdash; THREE-TIER</text>
+          <text x="370" y="-80" font-size="12" fill="#4A4A4A">All metal separations highlighted &mdash; not to scale</text>
+          <polygon points="480.00,612.00 599.17,680.80 519.49,726.80 400.33,658.00" fill="#113055" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="599.17,680.80 519.49,726.80 519.49,734.80 599.17,688.80" fill="#0a1e35" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,612.00 599.17,680.80 599.17,688.80 480.00,620.00" fill="#0d2441" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,501.60 589.47,564.80 519.49,605.20 410.03,542.00" fill="#1d62b8" stroke="#0c2a1a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="589.47,564.80 519.49,605.20 519.49,621.20 589.47,580.80" fill="#123d73" stroke="#0c2a1a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,501.60 589.47,564.80 589.47,580.80 480.00,517.60" fill="#164b8c" stroke="#0c2a1a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,384.00 609.56,458.80 519.49,510.80 389.93,436.00" fill="#9fadbe" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="609.56,458.80 519.49,510.80 519.49,516.80 609.56,464.80" fill="#646c77" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,384.00 609.56,458.80 609.56,464.80 480.00,390.00" fill="#7a8492" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,279.60 589.47,342.80 519.49,383.20 410.03,320.00" fill="#19723b" stroke="#0c2a1a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="589.47,342.80 519.49,383.20 519.49,399.20 589.47,358.80" fill="#0f4825" stroke="#0c2a1a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,279.60 589.47,342.80 589.47,358.80 480.00,295.60" fill="#13582d" stroke="#0c2a1a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,162.00 609.56,236.80 519.49,288.80 389.93,214.00" fill="#9fadbe" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="609.56,236.80 519.49,288.80 519.49,294.80 609.56,242.80" fill="#646c77" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,162.00 609.56,236.80 609.56,242.80 480.00,168.00" fill="#7a8492" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="510.14,81.40 544.78,101.40 489.35,133.40 454.71,113.40" fill="#e5ac22" stroke="#0c2a1a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="544.78,101.40 489.35,133.40 489.35,151.40 544.78,119.40" fill="#906c15" stroke="#0c2a1a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="510.14,81.40 544.78,101.40 544.78,119.40 510.14,99.40" fill="#b0841a" stroke="#0c2a1a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,-58.00 599.17,10.80 519.49,56.80 400.33,-12.00" fill="#e5ac22" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="599.17,10.80 519.49,56.80 519.49,64.80 599.17,18.80" fill="#906c15" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="480.00,-58.00 599.17,10.80 599.17,18.80 480.00,-50.00" fill="#b0841a" stroke="#20304a" stroke-width="1.2" stroke-linejoin="round"/>
+          <line x1="599.2" y1="10.8" x2="966" y2="420" stroke="#6B7E91" stroke-width="1" stroke-dasharray="3 3"/><circle cx="599.2" cy="10.8" r="3" fill="#6B7E91"/><rect x="980" y="409" width="10" height="10" rx="2" fill="#8B97A6"/><text x="996" y="418" font-size="9" font-family="ui-monospace,monospace" letter-spacing="0.05em" fill="#0F2A4A" font-weight="700">METAL</text><text x="996" y="431" font-size="12" fill="#1A1A1A">Case lid &mdash; PA heatsink contact</text>
+          <line x1="544.8" y1="101.4" x2="966" y2="465" stroke="#6B7E91" stroke-width="1" stroke-dasharray="3 3"/><circle cx="544.8" cy="101.4" r="3" fill="#6B7E91"/><rect x="980" y="454" width="10" height="10" rx="2" fill="#C8961E"/><text x="996" y="463" font-size="9" font-family="ui-monospace,monospace" letter-spacing="0.05em" fill="#6B7E91" font-weight="700">BOARD DECK</text><text x="996" y="476" font-size="12" fill="#1A1A1A">PA tier &mdash; Board 1 only</text>
+          <line x1="609.6" y1="236.8" x2="966" y2="510" stroke="#6B7E91" stroke-width="1" stroke-dasharray="3 3"/><circle cx="609.6" cy="236.8" r="3" fill="#6B7E91"/><rect x="980" y="499" width="10" height="10" rx="2" fill="#8B97A6"/><text x="996" y="508" font-size="9" font-family="ui-monospace,monospace" letter-spacing="0.05em" fill="#0F2A4A" font-weight="700">METAL</text><text x="996" y="521" font-size="12" fill="#1A1A1A">Shield plate 2 &mdash; Zone A vs. Zone P (new)</text>
+          <line x1="589.5" y1="342.8" x2="966" y2="555" stroke="#6B7E91" stroke-width="1" stroke-dasharray="3 3"/><circle cx="589.5" cy="342.8" r="3" fill="#6B7E91"/><rect x="980" y="544" width="10" height="10" rx="2" fill="#166434"/><text x="996" y="553" font-size="9" font-family="ui-monospace,monospace" letter-spacing="0.05em" fill="#6B7E91" font-weight="700">BOARD DECK</text><text x="996" y="566" font-size="12" fill="#1A1A1A">Middle deck &mdash; Zone A + Zone P (Bd 2&ndash;4, 9)</text>
+          <line x1="609.6" y1="458.8" x2="966" y2="600" stroke="#6B7E91" stroke-width="1" stroke-dasharray="3 3"/><circle cx="609.6" cy="458.8" r="3" fill="#6B7E91"/><rect x="980" y="589" width="10" height="10" rx="2" fill="#8B97A6"/><text x="996" y="598" font-size="9" font-family="ui-monospace,monospace" letter-spacing="0.05em" fill="#0F2A4A" font-weight="700">METAL</text><text x="996" y="611" font-size="12" fill="#1A1A1A">Shield plate 1 &mdash; Zone D vs. RF/PA (ANAN-style)</text>
+          <line x1="589.5" y1="564.8" x2="966" y2="645" stroke="#6B7E91" stroke-width="1" stroke-dasharray="3 3"/><circle cx="589.5" cy="564.8" r="3" fill="#6B7E91"/><rect x="980" y="634" width="10" height="10" rx="2" fill="#1A56A0"/><text x="996" y="643" font-size="9" font-family="ui-monospace,monospace" letter-spacing="0.05em" fill="#6B7E91" font-weight="700">BOARD DECK</text><text x="996" y="656" font-size="12" fill="#1A1A1A">Bottom deck &mdash; Zone D + Bd 8</text>
+          <line x1="599.2" y1="680.8" x2="966" y2="690" stroke="#6B7E91" stroke-width="1" stroke-dasharray="3 3"/><circle cx="599.2" cy="680.8" r="3" fill="#6B7E91"/><rect x="980" y="679" width="10" height="10" rx="2" fill="#8B97A6"/><text x="996" y="688" font-size="9" font-family="ui-monospace,monospace" letter-spacing="0.05em" fill="#0F2A4A" font-weight="700">METAL</text><text x="996" y="701" font-size="12" fill="#1A1A1A">Case floor</text>
+        </svg>
+      </div>
+      <div class="callout">
+        Seven pieces, top to bottom: the <strong>lid</strong> (metal, PA heatsink), the <strong>PA tier</strong> (board 1 alone &mdash; visibly smaller than the decks below it, since it's no longer competing for floor space), <strong>shield plate 2</strong> (metal, new &mdash; does double duty as the Zone A/Zone P separation), the <strong>middle deck</strong> (RF + LPF + ATU), <strong>shield plate 1</strong> (metal, unchanged, ANAN-verified), and the <strong>bottom deck</strong> and <strong>case floor</strong> (metal) underneath. Four of the seven are metal separations; three are where boards actually live.
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Kestrel &middot; working sketch, not for fabrication &middot; feeds Strategy Rev 1.34 and open question E1</div>
+
+</div>
+</body>
+</html>

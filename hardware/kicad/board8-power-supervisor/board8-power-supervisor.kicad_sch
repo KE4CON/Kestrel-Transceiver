@@ -1,0 +1,138 @@
+(kicad_sch
+  (version 20231120)
+  (generator "kestrel-scaffold")
+  (uuid "3ff9c559-9c9c-48ee-9140-92208a5bce76")
+  (paper "A3")
+  (title_block
+    (title "Board 8 — Power & Supervisor")
+    (date "2026-08-27")
+    (rev "0.1")
+    (company "Kestrel — KE4CON")
+    (comment 1 "Kestrel Strategy Chapter 9 Rev 0.2; EMC Chapter 7")
+    (comment 2 "Schematic scaffolding generated 2026-08-27; content drawn in the KiCad GUI against the Strategy requirement tables.")
+  )
+  (lib_symbols)
+  (sheet
+    (at 30.48 40.64)
+    (size 63.5 20.32)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid "4b026aa1-e344-4275-b834-eec0f18aa21b")
+    (property "Sheetname" "Input & Protection"
+      (at 30.48 39.94 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "01_input_protection.kicad_sch"
+      (at 30.48 61.660000000000004 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "board8-power-supervisor"
+        (path "/3ff9c559-9c9c-48ee-9140-92208a5bce76" (page "2"))
+      )
+    )
+  )
+  (text "Powerpole 13.8 V entry"
+    (at 30.48 66.04 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+  )
+  (sheet
+    (at 30.48 73.66)
+    (size 63.5 20.32)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid "13844097-4803-42f9-9215-5687d2448674")
+    (property "Sheetname" "PA Feed — the 23 A Star"
+      (at 30.48 72.96 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "02_pa_feed.kicad_sch"
+      (at 30.48 94.67999999999999 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "board8-power-supervisor"
+        (path "/3ff9c559-9c9c-48ee-9140-92208a5bce76" (page "3"))
+      )
+    )
+  )
+  (text "Raw protected 13.8 V to board 1 alone"
+    (at 30.48 99.05999999999999 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+  )
+  (sheet
+    (at 30.48 106.68)
+    (size 63.5 20.32)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid "cbef62e0-76e0-405e-a588-388cc43a5b10")
+    (property "Sheetname" "Rails"
+      (at 30.48 105.98 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "03_rails.kicad_sch"
+      (at 30.48 127.7 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "board8-power-supervisor"
+        (path "/3ff9c559-9c9c-48ee-9140-92208a5bce76" (page "4"))
+      )
+    )
+  )
+  (text "Rails (intermediate buck deleted 2026-08-27)"
+    (at 30.48 132.08 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+  )
+  (sheet
+    (at 30.48 139.7)
+    (size 63.5 20.32)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid "028567ba-aa04-4e99-b739-a5b99a0ffca8")
+    (property "Sheetname" "Supervisor MCU"
+      (at 30.48 139.0 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "04_supervisor.kicad_sch"
+      (at 30.48 160.71999999999997 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "board8-power-supervisor"
+        (path "/3ff9c559-9c9c-48ee-9140-92208a5bce76" (page "5"))
+      )
+    )
+  )
+  (text "ATtiny1626-SU + MCP1804 (Q6 closed): po"
+    (at 30.48 165.1 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+  )
+  (sheet
+    (at 119.38000000000001 40.64)
+    (size 63.5 20.32)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid "949784ca-faf4-46d2-98dd-0a64e2bd2269")
+    (property "Sheetname" "Telemetry & Fan"
+      (at 119.38000000000001 39.94 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "05_telemetry_fan.kicad_sch"
+      (at 119.38000000000001 61.660000000000004 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "board8-power-supervisor"
+        (path "/3ff9c559-9c9c-48ee-9140-92208a5bce76" (page "6"))
+      )
+    )
+  )
+  (text "V/I sense conditioning to supervisor ADC (volts/amps"
+    (at 119.38000000000001 66.04 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+  )
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+)

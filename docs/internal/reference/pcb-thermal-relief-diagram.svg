@@ -1,0 +1,34 @@
+<svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" font-family="Carlito, Calibri, Arial, sans-serif">
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0F2A4A">Two ways a via can connect to a copper pour</text>
+
+  <!-- LEFT: thermal relief -->
+  <g>
+    <rect x="60" y="70" width="300" height="260" fill="#B87333"/>
+    <circle cx="210" cy="200" r="60" fill="#B87333" stroke="#0F2A4A" stroke-width="0"/>
+    <!-- spokes cut as white gaps -->
+    <rect x="150" y="188" width="120" height="24" fill="#B87333"/>
+    <rect x="198" y="140" width="24" height="120" fill="#B87333"/>
+    <!-- clearance ring -->
+    <circle cx="210" cy="200" r="34" fill="#FFFFFF" stroke="#0F2A4A" stroke-width="1.5"/>
+    <!-- spokes as thin copper bridges crossing the ring -->
+    <rect x="200" y="166" width="20" height="68" fill="#B87333"/>
+    <rect x="176" y="190" width="68" height="20" fill="#B87333"/>
+    <!-- via -->
+    <circle cx="210" cy="200" r="16" fill="#F2F2ED" stroke="#0F2A4A" stroke-width="2"/>
+    <circle cx="210" cy="200" r="9" fill="#1A6B3C"/>
+    <text x="210" y="350" text-anchor="middle" font-size="16" font-weight="600" fill="#0F2A4A">Thermal relief</text>
+    <text x="210" y="368" text-anchor="middle" font-size="12" fill="#333">4 thin spokes — easy to hand-solder</text>
+  </g>
+
+  <!-- RIGHT: solid / flashed -->
+  <g>
+    <rect x="540" y="70" width="300" height="260" fill="#B87333"/>
+    <!-- via, no ring, no spokes: full contact -->
+    <circle cx="690" cy="200" r="16" fill="#F2F2ED" stroke="#0F2A4A" stroke-width="2"/>
+    <circle cx="690" cy="200" r="9" fill="#1A6B3C"/>
+    <text x="690" y="350" text-anchor="middle" font-size="16" font-weight="600" fill="#0F2A4A">Solid ("flashed")</text>
+    <text x="690" y="368" text-anchor="middle" font-size="12" fill="#333">Full copper contact, no spokes</text>
+  </g>
+
+  <text x="450" y="120" text-anchor="middle" font-size="13" fill="#fff" font-style="italic" opacity="0.001">spacer</text>
+</svg>

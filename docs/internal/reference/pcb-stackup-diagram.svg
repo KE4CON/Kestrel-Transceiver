@@ -1,0 +1,73 @@
+<svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg" font-family="Carlito, Calibri, Arial, sans-serif">
+  <defs>
+    <pattern id="fiberglass" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#EFE9DC"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#D9CFB8" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Board outline -->
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#0F2A4A">Board 8's actual 4-layer stackup, side view</text>
+
+  <!-- x positions -->
+  <!-- layers, top to bottom, each a horizontal band -->
+  <!-- F.Cu -->
+  <rect x="150" y="60" width="500" height="14" fill="#B87333"/>
+  <text x="670" y="71" font-size="15" fill="#0F2A4A">F.Cu — top copper (signal + shaped power pours)</text>
+
+  <!-- prepreg 1 -->
+  <rect x="150" y="74" width="500" height="26" fill="url(#fiberglass)" stroke="#D9CFB8"/>
+  <text x="670" y="91" font-size="13" fill="#6B7E91">prepreg (glued while soft, becomes rigid insulator)</text>
+
+  <!-- In1.Cu GND -->
+  <rect x="150" y="100" width="500" height="14" fill="#B87333"/>
+  <text x="670" y="111" font-size="15" fill="#0F2A4A">In1.Cu — solid GND plane</text>
+
+  <!-- core -->
+  <rect x="150" y="114" width="500" height="46" fill="url(#fiberglass)" stroke="#D9CFB8"/>
+  <text x="670" y="141" font-size="13" fill="#6B7E91">core (pre-made rigid board, copper</text>
+  <text x="670" y="157" font-size="13" fill="#6B7E91">already bonded on both faces)</text>
+
+  <!-- In2.Cu DIG/PWR -->
+  <rect x="150" y="160" width="500" height="14" fill="#B87333"/>
+  <text x="670" y="171" font-size="15" fill="#0F2A4A">In2.Cu — solid +13V8_DIG plane</text>
+
+  <!-- prepreg 2 -->
+  <rect x="150" y="174" width="500" height="26" fill="url(#fiberglass)" stroke="#D9CFB8"/>
+  <text x="670" y="191" font-size="13" fill="#6B7E91">prepreg</text>
+
+  <!-- B.Cu -->
+  <rect x="150" y="200" width="500" height="14" fill="#B87333"/>
+  <text x="670" y="211" font-size="15" fill="#0F2A4A">B.Cu — bottom copper (signal + return path)</text>
+
+  <!-- soldermask top/bottom -->
+  <rect x="150" y="54" width="500" height="6" fill="#1A6B3C"/>
+  <rect x="150" y="214" width="500" height="6" fill="#1A6B3C"/>
+  <text x="670" y="59" font-size="12" fill="#6B7E91">solder mask (green, both sides)</text>
+
+  <!-- Through via -->
+  <rect x="230" y="54" width="14" height="166" fill="#F2F2ED" stroke="#0F2A4A" stroke-width="2"/>
+  <rect x="234" y="60" width="6" height="154" fill="#B87333"/>
+  <text x="180" y="245" font-size="14" font-weight="600" fill="#0F2A4A" text-anchor="middle">through via</text>
+  <text x="180" y="262" font-size="12" fill="#6B7E91" text-anchor="middle">drilled + plated</text>
+  <text x="180" y="277" font-size="12" fill="#6B7E91" text-anchor="middle">top to bottom</text>
+
+  <!-- Blind via (F.Cu to In1.Cu only) -->
+  <rect x="330" y="54" width="14" height="60" fill="#F2F2ED" stroke="#0F2A4A" stroke-width="2"/>
+  <rect x="334" y="60" width="6" height="48" fill="#B87333"/>
+  <text x="337" y="245" font-size="14" font-weight="600" fill="#0F2A4A" text-anchor="middle">blind via</text>
+  <text x="337" y="262" font-size="12" fill="#6B7E91" text-anchor="middle">outer layer to</text>
+  <text x="337" y="277" font-size="12" fill="#6B7E91" text-anchor="middle">one inner layer</text>
+
+  <!-- Buried via (In1 to In2 only) -->
+  <rect x="430" y="100" width="14" height="74" fill="#F2F2ED" stroke="#0F2A4A" stroke-width="2"/>
+  <rect x="434" y="106" width="6" height="62" fill="#B87333"/>
+  <text x="437" y="245" font-size="14" font-weight="600" fill="#0F2A4A" text-anchor="middle">buried via</text>
+  <text x="437" y="262" font-size="12" fill="#6B7E91" text-anchor="middle">inner layer to</text>
+  <text x="437" y="277" font-size="12" fill="#6B7E91" text-anchor="middle">inner layer only</text>
+  <text x="437" y="292" font-size="12" fill="#6B7E91" text-anchor="middle">(never visible from outside)</text>
+
+  <!-- Scale note -->
+  <text x="450" y="330" text-anchor="middle" font-size="13" fill="#6B7E91" font-style="italic">Not to scale — a real 4-layer board this size is about 1.6mm thick end to end,</text>
+  <text x="450" y="348" text-anchor="middle" font-size="13" fill="#6B7E91" font-style="italic">roughly the thickness of two stacked credit cards.</text>
+</svg>

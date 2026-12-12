@@ -1,0 +1,29 @@
+(version 1)
+
+# U10 (TPS25751DREFR, real WQFN38_REF_TEX footprint) has a fixed,
+# vendor-defined 0.4mm pin pitch with 0.2032mm-wide pads, leaving a real
+# copper gap of ~0.197mm between adjacent pads/pad-to-thermal-pad --
+# narrower than this board's 0.2mm Default netclass clearance. This is
+# fixed vendor geometry, not a routing mistake, the same category of
+# exception already accepted for the CM5/USB-C/M.2 connector footprints
+# elsewhere on this board. Scoped to same-footprint copper only, so it
+# never relaxes clearance between two DIFFERENT components.
+(rule "U10_same_footprint_fixed_pitch"
+	(condition "A.Reference == 'U10' && B.Reference == 'U10'")
+	(constraint clearance (min 0.15mm))
+)
+
+# NOTE: the WQFN38_REF_TEX footprint also carries 4 small no-net copper
+# polygons (F.Cu graphics, not pads) near pins 20-25/32-35 -- real,
+# vendor-supplied corner copper next to the high-current VBUS/PPHV/
+# VBUS_IN pins, present in the real downloaded footprint file, not
+# something this project added. KiCad's rule condition language doesn't
+# expose a Reference/parent-footprint accessor for bare graphic
+# polygons the way it does for pads, so this specific clearance/
+# shorting/solder-mask-bridge trio (~10 DRC items) couldn't be silenced
+# with a rule the way the pad-pitch case above was. Accepted as a known,
+# real, harmless vendor-geometry artifact -- the same category already
+# accepted for the M.2/USB-C/CM5 connector footprints on this board
+# (see build log 2026-08-30 (i)) -- rather than spending further effort
+# chasing a DRC-checker syntax limitation for real copper that isn't a
+# design defect.

@@ -1,0 +1,35 @@
+# Chapter 1 symbols: label<TAB>regex against the Markdown source.
+# Single italic letters use (?<!\*) and (?!\*) so **bold** letters in tables don't match.
+T_block	\*T\*<sub>block</sub>
+N (samples in a block)	(?<!\*)\*N\*(?!\*|<sub>)
+f_s	\*f\*<sub>s</sub>
+P	(?<!\*)\*P\*(?!\*|<sub>)
+log10	log<sub>10</sub>
+raised dot	·
+P_dBm	\*P\*<sub>dBm</sub>
+P_noise	\*P\*<sub>noise</sub>
+k	(?<!\*)\*k\*(?!\*)
+times sign	×
+10^-23	10<sup>−23</sup>
+T	(?<!\*)\*T\*(?!\*|<sub>)
+B	(?<!\*)\*B\*(?!\*)
+double arrow	⇒
+greater-than	&gt;
+f_max	\*f\*<sub>max</sub>
+f	(?<!\*)\*f\*(?!\*|<sub>)
+f_alias	\*f\*<sub>alias</sub>
+b (bits)	(?<!\*)\*b\*(?!\*)
+SNR_ideal	SNR<sub>ideal</sub>
+G_p	\*G\*<sub>p</sub>
+f_c	\*f\*<sub>c</sub>
+s(t)	\*s\*\(\*t\*\)
+t	(?<!\*)\*t\*(?!\*)
+cos	(?<![A-Za-z])cos(?![A-Za-z])
+sin	(?<![A-Za-z])sin(?![A-Za-z])
+I(t)	\*I\*\(\*t\*\)
+Q(t)	\*Q\*\(\*t\*\)
+pi	π
+approx	≈
+m (stages)	(?<!\*)\*m\*(?!\*)
+log2	log<sub>2</sub>
+ceiling brackets	⌈

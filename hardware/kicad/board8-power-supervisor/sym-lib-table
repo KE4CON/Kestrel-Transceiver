@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "kestrel")(type "KiCad")(uri "${KIPRJMOD}/../lib/kestrel.kicad_sym")(options "")(descr "Kestrel project-local symbols"))
+  (lib (name "cm5io-vendor")(type "KiCad")(uri "${KIPRJMOD}/../vendor/cm5io-rev2/CM5IO.kicad_sym")(options "")(descr "Raspberry Pi CM5 IO Board rev 2 reference (read-only)"))
+)

@@ -1,0 +1,884 @@
+<title>Kestrel HF Transceiver</title>
+
+<style>
+  /* ---- Light palette: the complete token set lives on bare :root ---- */
+  :root {
+    --bg:        #F6F7FA;
+    --surface:   #FFFFFF;
+    --surface-2: #EEF1F6;
+    --ink:       #131E33;
+    --ink-soft:  #4A5A76;
+    --muted:     #6E7E99;
+    --rule:      #D8DFEA;
+    --rule-soft: #E7ECF3;
+    --copper:    #A75F27;
+    --copper-dim:#F0E2D5;
+    --gold:      #8A6B14;
+    --crit:      #A4402A;
+    --crit-bg:   #F7E6E1;
+    --ok:        #2C6B54;
+    --ok-bg:     #E0EFE9;
+    --warn:      #8A6206;
+    --warn-bg:   #F6EBD4;
+    --shade:     #EDF0F6;
+
+    --sans: ui-sans-serif, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+
+    --measure: 68ch;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0C1220;
+      --surface:   #131C2C;
+      --surface-2: #1A2536;
+      --ink:       #E8EDF6;
+      --ink-soft:  #B3C1D6;
+      --muted:     #8496B2;
+      --rule:      #27354C;
+      --rule-soft: #1D2939;
+      --copper:    #DE9457;
+      --copper-dim:#33241A;
+      --gold:      #DCBB58;
+      --crit:      #E8836A;
+      --crit-bg:   #331914;
+      --ok:        #6BC5A0;
+      --ok-bg:     #10281F;
+      --warn:      #DDB35C;
+      --warn-bg:   #2C2210;
+      --shade:     #182031;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:        #0C1220;
+    --surface:   #131C2C;
+    --surface-2: #1A2536;
+    --ink:       #E8EDF6;
+    --ink-soft:  #B3C1D6;
+    --muted:     #8496B2;
+    --rule:      #27354C;
+    --rule-soft: #1D2939;
+    --copper:    #DE9457;
+    --copper-dim:#33241A;
+    --gold:      #DCBB58;
+    --crit:      #E8836A;
+    --crit-bg:   #331914;
+    --ok:        #6BC5A0;
+    --ok-bg:     #10281F;
+    --warn:      #DDB35C;
+    --warn-bg:   #2C2210;
+    --shade:     #182031;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16.5px;
+    line-height: 1.62;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: var(--pad);
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  /* ---------- masthead ---------- */
+  .mast { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6.5vw, 4.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.028em;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    font-size: clamp(1.05rem, 2vw, 1.24rem);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: var(--measure);
+    margin: 0;
+  }
+
+  .specstrip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .spec { background: var(--surface); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.28rem; }
+  .spec dt { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .spec dd { margin: 0; font-family: var(--mono); font-size: 0.95rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* ---------- sections ---------- */
+  section { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin: 0;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: 1.09rem;
+    font-weight: 700;
+    letter-spacing: -0.008em;
+    margin: 1.1rem 0 0;
+    color: var(--ink);
+  }
+
+  h4 {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0.6rem 0 0;
+  }
+
+  p { margin: 0; max-width: var(--measure); }
+  section > p, section > ul, section > ol { max-width: var(--measure); }
+
+  a { color: var(--copper); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 2px; }
+
+  strong { font-weight: 660; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.865em;
+    background: var(--surface-2);
+    padding: 0.1em 0.36em;
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  ul, ol { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  li { padding-left: 0.15rem; }
+  li::marker { color: var(--copper); }
+
+  /* ---------- callout ---------- */
+  .note {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--copper);
+    border-radius: 3px;
+    padding: 1.05rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    max-width: var(--measure);
+  }
+  .note p { max-width: none; }
+
+  /* ---------- tables ---------- */
+  .scroller { overflow-x: auto; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 620px; }
+  caption { caption-side: bottom; text-align: left; font-size: 0.8rem; color: var(--muted); padding: 0.7rem 0 0; max-width: var(--measure); }
+  th, td { text-align: left; padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+  thead th {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.num, th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.part { font-family: var(--mono); font-size: 0.84rem; white-space: nowrap; }
+  .rowlead { font-weight: 640; }
+  .pick td { background: var(--copper-dim); }
+
+  /* ---------- chips ---------- */
+  .chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 0.16em 0.5em;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .chip-crit { background: var(--crit-bg); color: var(--crit); }
+  .chip-warn { background: var(--warn-bg); color: var(--warn); }
+  .chip-ok   { background: var(--ok-bg);   color: var(--ok); }
+
+  /* ---------- figures ---------- */
+  figure { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .figframe { background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; padding: 1.25rem; overflow-x: auto; }
+  figure svg { display: block; width: 100%; min-width: 660px; max-width: 100%; height: auto; color: var(--ink); }
+  figcaption { font-size: 0.85rem; color: var(--muted); max-width: var(--measure); }
+
+  .svg-box   { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
+  .svg-box-a { fill: var(--copper-dim); stroke: var(--copper); stroke-width: 1.6; }
+  .svg-shade { fill: var(--shade); stroke: var(--rule); stroke-width: 1; }
+  .svg-lbl   { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+  .svg-lbl-b { font-family: var(--mono); font-size: 12px; font-weight: 700; fill: var(--ink); }
+  .svg-sub   { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
+  .svg-arc   { font-family: var(--mono); font-size: 10.5px; fill: var(--copper); font-weight: 600; }
+  .svg-line  { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+  .svg-line-a{ stroke: var(--copper); stroke-width: 1.8; fill: none; }
+  .svg-dash  { stroke: var(--muted); stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; }
+
+  /* ---------- board cards ---------- */
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .board { background: var(--surface); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; }
+  .board-hd { display: flex; align-items: baseline; gap: 0.6rem; }
+  .board-no { font-family: var(--mono); font-size: 0.95rem; font-weight: 700; color: var(--copper); }
+  .board-nm { font-weight: 660; font-size: 1rem; }
+  .board p { font-size: 0.88rem; color: var(--ink-soft); max-width: none; }
+  .board-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.15rem 0.9rem; margin-top: auto; padding-top: 0.35rem; }
+
+  /* ---------- code block ---------- */
+  pre {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 1.05rem 1.2rem;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.83rem;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  .cmt { color: var(--muted); }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.4rem;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <p class="eyebrow">Architecture study · Rev B</p>
+    <h1>Kestrel HF&nbsp;Transceiver</h1>
+    <p class="standfirst">Phoenix, ported to hardware that can carry it: a C++ radio application on a Raspberry&nbsp;Pi CM5, with a small microcontroller underneath owning everything that must be timing-deterministic. Nine boards, 100 watts, and one hard boundary between them.</p>
+
+    <dl class="specstrip">
+      <div class="spec"><dt>Coverage</dt><dd>160 m – 6 m</dd></div>
+      <div class="spec"><dt>Modes</dt><dd>SSB · CW</dd></div>
+      <div class="spec"><dt>Output</dt><dd>100 W</dd></div>
+      <div class="spec"><dt>Supply</dt><dd>13.8 V · 23 A</dd></div>
+      <div class="spec"><dt>Front end</dt><dd>QSD → I/Q</dd></div>
+      <div class="spec"><dt>Compute</dt><dd>CM5 + RP2350</dd></div>
+    </dl>
+  </header>
+
+  <!-- ============ 1. THE CONSTRAINT ============ -->
+  <section>
+    <div style="border:2px solid #C0392B;background:#FBE3E0;border-radius:8px;padding:18px 22px;margin:30px 0;">
+<div style="font-weight:700;color:#8E2A1E;letter-spacing:.05em;font-size:.8em;margin-bottom:10px;">READ THIS FIRST — WHAT CHANGED SINCE THIS EDITION</div>
+<p style="margin:0 0 12px;"><strong>This is the project's founding architecture record, written 2026-08-17. Several of its recommendations have since been deliberately reversed.</strong> The original text is kept as the reasoning of its time, with corrections marked inline where they occur. <strong>Where this study disagrees with <code>decision-audit.md</code> or <code>kestrel-work-order.md</code>, those win.</strong></p>
+<table style="width:100%;border-collapse:collapse;font-size:.9em;">
+<tr><th style="text-align:left;padding:5px 8px;border-bottom:1px solid #E0B4AC;width:38%;">What this study recommends</th><th style="text-align:left;padding:5px 8px;border-bottom:1px solid #E0B4AC;">What has been decided since</th></tr>
+<tr><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;">A Tayloe quadrature front end for revision A, with direct sampling as a later board-4 swap</td><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;"><strong>Reversed 2026-08-31 (decision-audit item 27).</strong> Board 4 is built as <strong>direct sampling from the start</strong> (an AD9445-class ADC and an ECP5 FPGA doing the down-conversion), and transmit became <strong>direct up-conversion</strong> through an AD9744 DAC. No Tayloe detector, no PCM1804, no PCM1794 — and no local oscillator on either path</td></tr>
+<tr><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;">Eight boards</td><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;"><strong>Nine.</strong> Board 9, the internal antenna tuner, was added 2026-08-19</td></tr>
+<tr><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;">Board 5 carries the CM5 on its own high-density connector</td><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;"><strong>Reversed 2026-08-29 (item 25).</strong> Four real routing attempts hit a pin-escape wall at that connector, so Kestrel adopted Raspberry Pi's <strong>official CM5 IO Board</strong>. Board 5 became a smaller interconnect board that plugs into the IO Board's 40-pin header and display connector</td></tr>
+<tr><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;">The RP2350 rides on a Pico 2 module, because the bare chip fails the hand-solder rule</td><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;"><strong>Reversed 2026-09-15 (item 4)</strong>, after the hand-solder rule itself was reversed on 2026-08-31 (item 19). Board 5 carries a <strong>bare RP2350B</strong>, placed by the fab house, for its 48 input/output pins</td></tr>
+<tr><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;">A kit-first design, bounded by what any builder can hand-solder</td><td style="padding:5px 8px;vertical-align:top;border-bottom:1px solid #F0DCD8;"><strong>Changed 2026-08-31 (item 19).</strong> Kestrel is primarily the owner's own radio, shared openly. Fine-pitch parts are chosen on merit and placed by fab assembly; the enclosure, shielding-hardware and bench-equipment limits still stand</td></tr>
+<tr><td style="padding:5px 8px;vertical-align:top;">(not addressed here)</td><td style="padding:5px 8px;vertical-align:top;"><strong>Twelve features committed 2026-08-31</strong> — among them multi-slice reception, a second receiver, an adaptive noise-cancelling antenna input, and <strong>transmit predistortion (T19)</strong>, whose sample path from board 2 to board 4 is now a written contract</td></tr>
+</table>
+</div>
+
+<h2>The determinism boundary picks the architecture</h2>
+
+    <p>Kestrel's application is C++ — chosen so that Phoenix's DSP chain, CAT implementation, 657-test suite, and simulator port as code rather than being rewritten (the full reasoning lives in the language decision record). But the language is not what shapes the hardware. What shapes it is that the T41's remaining problems all trace to one processor doing everything, and that the fix — an application processor running Linux — cannot make hard-real-time promises.</p>
+
+    <p>Linux cannot promise a bounded worst case: a page fault or the scheduler deciding otherwise will occasionally cost a millisecond. For a 10 ms DSP block that is survivable. For the gap between <em>key down</em> and <em>PA bias on</em> it is not — that path protects a finals transistor.</p>
+
+    <p><strong>So the design splits along the determinism boundary.</strong> Phoenix runs both halves on one Teensy. Kestrel puts the microsecond-deterministic work on an RP2350 in plain C, and everything else — DSP, state machines, UI, CAT, calibration, storage — in C++ on the CM5. Transmit sequencing and PA protection never share a core with a waterfall renderer.</p>
+
+    <figure>
+      <div class="figframe">
+        <svg viewBox="0 0 900 392" role="img" aria-label="Two data paths crossing a determinism boundary. The sample path runs from the QSD and ADC through the RP2350 into the Linux-side DSP thread and back out to audio. The control path from PTT and paddle stays entirely on the RP2350, driving PA bias and relays directly, and only notifies the Linux side afterward.">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <polygon points="0,1 10,5 0,9" fill="currentColor"/>
+            </marker>
+            <marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <polygon points="0,1 10,5 0,9" fill="var(--copper)"/>
+            </marker>
+            <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <polygon points="0,1 10,5 0,9" fill="var(--muted)"/>
+            </marker>
+          </defs>
+
+          <!-- domain divider -->
+          <line x1="452" y1="46" x2="452" y2="368" class="svg-dash" stroke-dasharray="7 5"/>
+          <text x="440" y="32" text-anchor="end" class="svg-lbl-b">HARD REAL TIME · C</text>
+          <text x="440" y="46" text-anchor="end" class="svg-sub">RP2350 · jitter &lt; 2 µs</text>
+          <text x="464" y="32" class="svg-lbl-b">SOFT REAL TIME · C++</text>
+          <text x="464" y="46" class="svg-sub">CM5 · Linux · budget 10.67 ms</text>
+
+          <!-- ROW 1 : sample path -->
+          <text x="16" y="86" class="svg-arc">SAMPLE PATH — crosses into Linux</text>
+
+          <rect x="16" y="100" width="122" height="52" rx="2" class="svg-box"/>
+          <text x="77" y="122" text-anchor="middle" class="svg-lbl-b">ADC + FPGA</text>
+          <text x="77" y="138" text-anchor="middle" class="svg-sub">AD9445 + ECP5</text>
+
+          <line x1="138" y1="126" x2="196" y2="126" class="svg-line" marker-end="url(#ah)"/>
+          <text x="167" y="118" text-anchor="middle" class="svg-sub">I²S</text>
+
+          <rect x="196" y="100" width="132" height="52" rx="2" class="svg-box"/>
+          <text x="262" y="122" text-anchor="middle" class="svg-lbl-b">RP2350 PIO</text>
+          <text x="262" y="138" text-anchor="middle" class="svg-sub">4× TDM slot</text>
+
+          <line x1="328" y1="126" x2="546" y2="126" class="svg-line-a" marker-end="url(#ahc)"/>
+          <text x="437" y="118" text-anchor="middle" class="svg-arc">SPI DMA · 2048 smp blocks</text>
+
+          <rect x="546" y="100" width="150" height="52" rx="2" class="svg-box-a"/>
+          <text x="621" y="122" text-anchor="middle" class="svg-lbl-b">DSP thread</text>
+          <text x="621" y="138" text-anchor="middle" class="svg-sub">SCHED_FIFO, core 3</text>
+
+          <line x1="696" y1="126" x2="754" y2="126" class="svg-line" marker-end="url(#ah)"/>
+          <rect x="754" y="100" width="130" height="52" rx="2" class="svg-box"/>
+          <text x="819" y="122" text-anchor="middle" class="svg-lbl-b">Audio + FFT</text>
+          <text x="819" y="138" text-anchor="middle" class="svg-sub">speaker, waterfall</text>
+
+          <!-- return leg -->
+          <path d="M 621 152 L 621 182 L 262 182 L 262 152" class="svg-line-a" marker-end="url(#ahc)"/>
+          <text x="441" y="196" text-anchor="middle" class="svg-arc">TX I/Q returns the same way</text>
+
+          <!-- separator -->
+          <line x1="16" y1="226" x2="884" y2="226" stroke="var(--rule)" stroke-width="1"/>
+
+          <!-- ROW 2 : control path -->
+          <text x="16" y="256" class="svg-arc">CONTROL PATH — never enters Linux</text>
+
+          <rect x="16" y="270" width="122" height="52" rx="2" class="svg-box"/>
+          <text x="77" y="292" text-anchor="middle" class="svg-lbl-b">PTT / paddle</text>
+          <text x="77" y="308" text-anchor="middle" class="svg-sub">GPIO, debounced</text>
+
+          <line x1="138" y1="296" x2="196" y2="296" class="svg-line" marker-end="url(#ah)"/>
+
+          <rect x="196" y="270" width="132" height="52" rx="2" class="svg-box"/>
+          <text x="262" y="288" text-anchor="middle" class="svg-lbl-b">T/R sequencer</text>
+          <text x="262" y="303" text-anchor="middle" class="svg-sub">iambic keyer,</text>
+          <text x="262" y="316" text-anchor="middle" class="svg-sub">SWR trip</text>
+
+          <path d="M 328 296 L 384 296" class="svg-line" marker-end="url(#ah)"/>
+          <rect x="384" y="270" width="46" height="52" rx="2" class="svg-box"/>
+          <text x="407" y="292" text-anchor="middle" class="svg-lbl-b">PA</text>
+          <text x="407" y="307" text-anchor="middle" class="svg-sub">bias</text>
+
+          <!-- advisory hop across the boundary -->
+          <path d="M 262 270 L 262 240 L 621 240 L 621 214" class="svg-dash" marker-end="url(#ahm)"/>
+          <text x="441" y="234" text-anchor="middle" class="svg-sub">state change, advisory only — nothing waits on it</text>
+
+          <text x="16" y="352" class="svg-sub">Worst-case key-down to RF: 38 µs. A scheduler stall on the right cannot lengthen it.</text>
+          <text x="16" y="368" class="svg-sub">Worst-case audio block: 10.67 ms budget, ~1.1 ms measured for the full Phoenix receive chain.</text>
+        </svg>
+      </div>
+      <figcaption>Where the boundary sits. Samples cross into Linux because a millisecond of jitter there is inaudible; transmit timing does not, because a millisecond there is a dead PA.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ 2. PROCESSOR ============ -->
+  <section>
+    <h2>Choosing the application processor</h2>
+
+    <p>Four candidates survive the filter of "runs Linux with enough compute for the DSP chain and a GPU-composited display." The pick depends almost entirely on how much headroom the spectrum and noise-reduction ambitions need.</p>
+
+    <div class="scroller">
+      <table>
+        <caption>Power figures are whole-radio idle estimates including the receiver. The CM5 row is the recommendation for a mains-powered station.</caption>
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Cores</th>
+            <th class="num">DSP headroom</th>
+            <th class="num">Idle draw</th>
+            <th>Trade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="pick">
+            <td class="rowlead">Raspberry Pi CM5<br><span class="chip chip-ok">recommended</span></td>
+            <td>4× A76 @ 2.4 GHz</td>
+            <td class="num">~12× needed</td>
+            <td class="num">5–7 W</td>
+            <td>Best tooling and GPU-composited display. Worst EMC problem of the four.</td>
+          </tr>
+          <tr>
+            <td class="rowlead">Raspberry Pi CM4</td>
+            <td>4× A72 @ 1.5 GHz</td>
+            <td class="num">~4× needed</td>
+            <td class="num">3–4 W</td>
+            <td>Cheaper, quieter, still ample. Take this if 768 kHz spectrum is not a goal.</td>
+          </tr>
+          <tr>
+            <td class="rowlead">STM32MP257</td>
+            <td>2× A35 + M33</td>
+            <td class="num">~2× needed</td>
+            <td class="num">1.5–2.5 W</td>
+            <td>Elegant — the real-time core is on-die, so the SPI link disappears. Buildroot/Yocto toolchain is a real cost.</td>
+          </tr>
+          <tr>
+            <td class="rowlead">Pi Zero 2 W</td>
+            <td>4× A53 @ 1 GHz</td>
+            <td class="num">~1.5× needed</td>
+            <td class="num">1.5–2 W</td>
+            <td>Field/POTA option. No margin left for fancy noise reduction.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <h4>Two different meanings of "portable"</h4>
+      <p>A 100 W radio is <em>field</em> portable — it runs off a LiFePO4 pack or a vehicle at 13.8 V, and it travels by car to a Field Day site or a park activation. Commercial 100 W rigs weigh 2–4 kg and draw around 1–2 A on receive, so the CM5's extra 0.4 A is real but not disqualifying. Take the CM5.</p>
+      <p>What a 100 W radio is <em>not</em> is <em>backpack</em> portable. That is a QRP radio at 5–10 W, and it is the future variant discussed below — the one where the CM5 is the wrong chip.</p>
+    </div>
+
+    <h3>The real-time coprocessor</h3>
+    <p>An <strong>RP2350</strong> sits under all four options: dual Cortex-M33 at 150 MHz, and — the actual reason to pick it — three PIO blocks with twelve state machines. PIO lets you clock four simultaneous I²S/TDM streams (RX I/Q in, TX I/Q out, mic, speaker) in hardware with no CPU involvement, which is precisely the thing a Pi's single I²S peripheral cannot do. The second M33 core runs the keyer and T/R sequencer with nothing else on it.</p>
+
+    <h3>Leaving room for the portable variant</h3>
+    <p>A low-power version is on the roadmap, which makes a handful of decisions worth making now rather than retrofitting. All of them are close to free today and expensive after the first board spin.</p>
+
+    <ul>
+      <li><strong>Freeze the compute-to-RF connector as a written spec</strong> — I/Q frames over SPI, control over UART, and a defined power pinout. If board 5 is the only thing that knows what SoC is present, the portable variant is a one-board swap rather than a redesign.</li>
+      <li><strong>Prefer 64-bit ARM.</strong> C++ removes the hard 64-bit constraint the earlier C# plan carried, but NEON intrinsics, library support, and distro longevity all still favor aarch64 — treat 32-bit parts as a last resort, not an option.</li>
+      <li><strong>Make the sample rate a runtime value, not a <code>const</code>.</strong> The portable build wants to drop to 96 or 192 kHz to save power. If block sizes and filter tables are computed at startup, the same binary covers both.</li>
+      <li><strong>Keep the portable SIMD path alive.</strong> <code>Vector&lt;float&gt;</code> fallbacks alongside the NEON intrinsics, exercised in CI — otherwise they rot, and you discover it on the day you change processors.</li>
+      <li><strong>Keep the 23 A PA feed on its own connector and its own copper</strong>, physically separable from the rest of board 8, so the QRP build assembles the same PCB with that section unstuffed and a much smaller input path.</li>
+      <li><strong>Do not assume four cores.</strong> Core affinity and thread counts read from configuration, with a single-core-DSP path that works when there is nothing to isolate onto.</li>
+    </ul>
+
+    <p>What you should <em>not</em> do is compromise the 100 W design to accommodate a radio that may never be built. Every item above is an interface decision, not a performance concession.</p>
+  </section>
+
+  <!-- ============ 2.5 FRONT END ============ -->
+  <section>
+    <h2>Which kind of SDR</h2>
+
+    <p>"Software-defined" describes two quite different radios, and the choice sets the cost and difficulty of the whole RF half. It does <em>not</em> affect the software architecture at all — both hand the CM5 the same thing: decimated complex I/Q over SPI. That decoupling is worth exploiting.</p>
+
+    <div class="scroller">
+      <table>
+        <caption>The software boundary is identical in both columns, which is why this decision can be deferred and revisited without touching the software.</caption>
+        <thead>
+          <tr><th>&nbsp;</th><th>Quadrature sampling (Tayloe)</th><th>Direct RF sampling</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlead">How</td><td>Si5351 LO mixes down to baseband; audio ADC digitizes I and Q</td><td>ADC digitizes the whole HF spectrum; an FPGA does the down-conversion</td></tr>
+          <tr><td class="rowlead">Converter</td><td class="part">PCM1804 · 192 kHz · $8</td><td class="part">LTC2185 · 125 MSPS · $90 <span style="background:#FFE680;padding:0 .15em;">— the part actually selected is the <strong>AD9445BSVZ-125</strong> (14-bit, 125 MSPS), with 16-bit parts now candidates on merit</span></td></tr>
+          <tr><td class="rowlead">Extra silicon</td><td>none</td><td class="part">ECP5 FPGA + DDC gateware</td></tr>
+          <tr><td class="rowlead">Visible bandwidth</td><td class="num">≤ 768 kHz</td><td class="num">entire 0–30 MHz <span style="background:#FFE680;padding:0 .15em;">— as built, <strong>0–61.44 MHz</strong>, half the 122.88 MHz sample clock, which covers 6 meters too</span></td></tr>
+          <tr><td class="rowlead">Weak spots</td><td>image rejection needs I/Q calibration; needs a preselector</td><td>ADC clock phase noise; needs serious front-end filtering and a low-jitter clock</td></tr>
+          <tr><td class="rowlead">RF board difficulty</td><td><span class="chip chip-ok">moderate</span></td><td><span class="chip chip-crit">hard</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><span style="background:#FFE680;padding:0 .15em;"><strong>Superseded 2026-08-31 (item 27): board 4 is built as direct sampling from the start.</strong></span> The recommendation of the time, and its reasoning, read: <strong>take the Tayloe front end for revision A.</strong> Not because it is better — direct sampling wins on nearly every axis that matters to an operator — but because it is the one you can get working while the rest of the system is also new. The T41 lineage gives you a proven schematic, Phoenix's I/Q calibration routines port directly, and the CM5 already has more compute than the front end can feed.</p>
+
+    <p><span style="background:#FFE680;padding:0 .15em;"><strong>Also superseded.</strong></span> The plan was to then treat direct sampling as a <strong>board-4 swap, not a redesign</strong>. Keep the connector between the RF board and the compute board defined as "I/Q frames over SPI," and revision B replaces one 100 mm square with an ADC-plus-FPGA board. The software never learns the difference.</p>
+     <p><strong>What actually happened:</strong> the swap was never made, because the board was never built the first way. Rule&nbsp;#1 — <em>never redo completed work</em> — and two committed features that <em>require</em> a wideband capture (multi-slice reception and contest SO2V) carried the decision on 2026-08-31: board 4 is drawn once, as direct sampling, with direct up-conversion on transmit. The interface reasoning in this section survives intact and is the reason the change cost nothing in software: the contract was always "I/Q frames over SPI," and that is still what crosses the barrier.</p>
+  </section>
+
+  <!-- ============ 3. BOARDS ============ -->
+  <section>
+    <h2>The board set</h2>
+
+    <p><span style="background:#FFE680;padding:0 .15em;"><strong>Nine boards now</strong> — board 9, the internal antenna tuner, was added 2026-08-19.</span> Eight boards, seven of them on the T41's 100 × 100 mm module grid, which keeps every panel inside the cheapest fab tier and preserves the experimenter's-platform idea: swap one board without touching the rest. KiCad 9, so the existing T41 community can read and fork the files.</p>
+
+    <p>The PA is the exception that 100 watts forces. A 20 W final fits comfortably on a 100 mm square; a 100 W final dissipating roughly 100 W of heat does not. <strong>The PA becomes a chassis module bolted directly to the heatsink</strong>, with its own form factor and its own thermal design.</p>
+
+    <h3>How the commercial rigs do it</h3>
+
+    <p>Worth grounding this against radios that actually exist, because they settle the supply question decisively: <strong>every mainstream 100 W HF rig runs on 13.8 V nominal, not a boosted high-voltage rail.</strong></p>
+
+    <div class="scroller">
+      <table>
+        <caption>Currents are manufacturer maxima and vary with mode and band. The pattern is what matters: 13.8 V, roughly 20 A, forced-air cooling, and a chassis that doubles as the heatsink.</caption>
+        <thead>
+          <tr><th>Radio</th><th class="num">Out</th><th class="num">Supply</th><th class="num">TX / RX current</th><th class="num">Mass</th><th>Cooling</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlead">Yaesu FT-891</td><td class="num">100 W</td><td class="num">13.8 V</td><td class="num">~23 A / ~2 A</td><td class="num">1.9 kg</td><td>Die-cast chassis + fan, duty-cycle derated</td></tr>
+          <tr><td class="rowlead">Icom IC-7300</td><td class="num">100 W</td><td class="num">13.8 V</td><td class="num">~21 A / ~0.9 A</td><td class="num">4.2 kg</td><td>Finned rear heatsink + fan</td></tr>
+          <tr><td class="rowlead">Elecraft KXPA100</td><td class="num">100 W</td><td class="num">13.8 V</td><td class="num">~20 A / —</td><td class="num">1.6 kg</td><td>Heatsink + fan, external amp</td></tr>
+          <tr><td class="rowlead">Icom IC-705</td><td class="num">10 W</td><td class="num">13.8 V</td><td class="num">~3 A / ~0.9 A</td><td class="num">1.1 kg</td><td>Convection only — the backpack class</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The IC-7300 is the closest commercial analogue to what you are building: a direct-sampling SDR putting out 100 W from a 13.8 V supply in a box you can carry. It is proof the architecture works, and a fair benchmark to measure against.</p>
+
+    <p>So <strong>the PA runs from 13.8 V.</strong> Two consequences follow. Drain efficiency at that voltage is nearer 50% than the 65–70% a 50 V LDMOS design would give, so you dissipate about 100 W rather than 60 — the heatsink and fan get bigger, and high-duty modes like FT8 need power derating exactly the way commercial rigs derate them. And the current is substantial: 23 A means Anderson Powerpoles, short heavy leads, and a supply rail that is genuinely engineered rather than assumed.</p>
+
+    <div class="note">
+      <h4>Why not 50 V LDMOS</h4>
+      <p>An MRF101AN pair on 50 V would give better intermodulation and run cooler. But at 13.8 V input it needs a 200 W boost converter — a large, hot, electrically noisy switcher sitting inside a receiver enclosure, and one more thing to go wrong. Trading a few dB of IMD for battery compatibility and one less EMC source is the right call here. Keep 50 V in mind only if a shack-only, contest-grade variant ever justifies a dedicated supply.</p>
+    </div>
+
+    <p>The arrangement is driven by one decision: <strong>the ADC and DAC live on the analog side of the isolation barrier, not the digital side.</strong> Samples are digitized within centimeters of <span style="background:#FFE680;padding:0 .15em;">the antenna's own front-end filters (originally, of the Tayloe detector)</span>, and only digital signals cross to the compute board — through isolators. The receiver front end never shares a ground with a 2.4 GHz quad-core SoC.</p>
+
+    <figure>
+      <div class="figframe">
+        <svg viewBox="0 0 900 480" role="img" aria-label="Signal chain across eight boards. The antenna feeds a 100 watt low-pass filter board, then a transmit-receive switch, then the BPF preselector, then the RF board where the Tayloe detector and codec sit. Digital isolators form a barrier before the compute board carrying the CM5 and RP2350, which drives the display and front panel. A separate 100 watt PA module hangs below, taking drive from the RF board and returning 100 watts to the T/R switch. A power board supplies 50 volt, analog and digital rails.">
+          <defs>
+            <marker id="bh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <polygon points="0,1 10,5 0,9" fill="currentColor"/>
+            </marker>
+            <marker id="bhc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <polygon points="0,1 10,5 0,9" fill="var(--copper)"/>
+            </marker>
+            <pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="var(--copper)" stroke-width="1.1" opacity="0.35"/>
+            </pattern>
+          </defs>
+
+          <!-- digital island shading -->
+          <rect x="584" y="64" width="300" height="200" rx="3" class="svg-shade"/>
+          <text x="734" y="84" text-anchor="middle" class="svg-arc">DIGITAL ISLAND — SHIELD CAN</text>
+
+          <!-- antenna -->
+          <text x="14" y="136" class="svg-lbl-b">ANT</text>
+          <line x1="48" y1="131" x2="76" y2="131" class="svg-line" marker-end="url(#bh)"/>
+
+          <!-- board 2 : LPF -->
+          <rect x="76" y="100" width="112" height="62" rx="2" class="svg-box"/>
+          <text x="132" y="118" text-anchor="middle" class="svg-lbl-b">2 · LPF + SWR</text>
+          <text x="132" y="133" text-anchor="middle" class="svg-sub">6 filters, 100 W</text>
+          <text x="132" y="146" text-anchor="middle" class="svg-sub">T94-2 cores</text>
+          <text x="132" y="158" text-anchor="middle" class="svg-sub">4L · 2 oz</text>
+
+          <line x1="188" y1="131" x2="212" y2="131" class="svg-line" marker-end="url(#bh)"/>
+
+          <!-- T/R node -->
+          <rect x="212" y="100" width="54" height="62" rx="2" class="svg-box"/>
+          <text x="239" y="126" text-anchor="middle" class="svg-lbl-b">T/R</text>
+          <text x="239" y="141" text-anchor="middle" class="svg-sub">relay</text>
+
+          <line x1="266" y1="131" x2="290" y2="131" class="svg-line" marker-end="url(#bh)"/>
+
+          <!-- board 3 : BPF -->
+          <rect x="290" y="100" width="100" height="62" rx="2" class="svg-box"/>
+          <text x="340" y="120" text-anchor="middle" class="svg-lbl-b">3 · BPF</text>
+          <text x="340" y="135" text-anchor="middle" class="svg-sub">preselector</text>
+          <text x="340" y="150" text-anchor="middle" class="svg-sub">2L</text>
+
+          <line x1="390" y1="131" x2="414" y2="131" class="svg-line" marker-end="url(#bh)"/>
+
+          <!-- board 4 : RF + codec -->
+          <rect x="414" y="92" width="134" height="78" rx="2" class="svg-box-a"/>
+          <text x="481" y="110" text-anchor="middle" class="svg-lbl-b">4 · RF + CODEC</text>
+          <text x="481" y="125" text-anchor="middle" class="svg-sub">DDC / DUC</text>
+          <text x="481" y="138" text-anchor="middle" class="svg-sub">ECP5 + 122.88 MHz VCXO</text>
+          <text x="481" y="151" text-anchor="middle" class="svg-sub">AD9445 / AD9744</text>
+          <text x="481" y="165" text-anchor="middle" class="svg-sub">4L · analog gnd</text>
+
+          <!-- isolation barrier -->
+          <rect x="560" y="64" width="14" height="200" fill="url(#hatch)" stroke="var(--copper)" stroke-width="1.4"/>
+          <text x="567" y="288" text-anchor="middle" class="svg-arc">ISOLATION</text>
+          <text x="567" y="302" text-anchor="middle" class="svg-sub">ADuM digital</text>
+          <text x="567" y="315" text-anchor="middle" class="svg-sub">isolators —</text>
+          <text x="567" y="328" text-anchor="middle" class="svg-sub">carries I²S only</text>
+
+          <line x1="548" y1="131" x2="560" y2="131" class="svg-line-a"/>
+          <line x1="574" y1="131" x2="604" y2="131" class="svg-line-a" marker-end="url(#bhc)"/>
+
+          <!-- board 5 : compute -->
+          <rect x="604" y="92" width="140" height="78" rx="2" class="svg-box-a"/>
+          <text x="674" y="110" text-anchor="middle" class="svg-lbl-b">5 · COMPUTE</text>
+          <text x="674" y="125" text-anchor="middle" class="svg-sub">CM5 + eMMC</text>
+          <text x="674" y="138" text-anchor="middle" class="svg-sub">RP2350 coprocessor</text>
+          <text x="674" y="151" text-anchor="middle" class="svg-sub">SPI 62.5 MHz link</text>
+          <text x="674" y="165" text-anchor="middle" class="svg-sub">6L · buried gnd</text>
+
+          <line x1="744" y1="110" x2="762" y2="110" class="svg-line" marker-end="url(#bh)"/>
+          <rect x="762" y="92" width="122" height="36" rx="2" class="svg-box"/>
+          <text x="823" y="108" text-anchor="middle" class="svg-lbl-b">6 · DISPLAY</text>
+          <text x="823" y="121" text-anchor="middle" class="svg-sub">7″ DSI + HDMI out</text>
+
+          <line x1="744" y1="152" x2="762" y2="152" class="svg-line" marker-end="url(#bh)"/>
+          <rect x="762" y="134" width="122" height="36" rx="2" class="svg-box"/>
+          <text x="823" y="150" text-anchor="middle" class="svg-lbl-b">7 · PANEL</text>
+          <text x="823" y="163" text-anchor="middle" class="svg-sub">4 enc, 18 keys</text>
+
+          <!-- board 1 : PA module -->
+          <rect x="212" y="226" width="200" height="66" rx="2" class="svg-box-a"/>
+          <text x="312" y="246" text-anchor="middle" class="svg-lbl-b">1 · PA MODULE — 100 W</text>
+          <text x="312" y="261" text-anchor="middle" class="svg-sub">RD100HHF1 push-pull, 13.8 V</text>
+          <text x="312" y="274" text-anchor="middle" class="svg-sub">~100 W dissipated — heatsink</text>
+          <text x="312" y="286" text-anchor="middle" class="svg-sub">+ fan, not on the 100 mm grid</text>
+
+          <path d="M 481 170 L 481 200 L 316 200 L 316 222" class="svg-line-a" marker-end="url(#bhc)"/>
+          <text x="400" y="194" text-anchor="middle" class="svg-arc">TX drive, ~1 W</text>
+
+          <path d="M 239 226 L 239 166" class="svg-line-a" marker-end="url(#bhc)"/>
+          <text x="232" y="200" text-anchor="end" class="svg-arc">100 W</text>
+
+          <!-- board 8 : power -->
+          <rect x="212" y="372" width="452" height="66" rx="2" class="svg-box"/>
+          <text x="438" y="392" text-anchor="middle" class="svg-lbl-b">8 · POWER + SUPERVISOR</text>
+          <text x="438" y="407" text-anchor="middle" class="svg-sub">13.8 V in on Powerpoles · LDO-regulated analog rails</text>
+          <text x="438" y="420" text-anchor="middle" class="svg-sub">fixed-frequency bucks, spread spectrum OFF · soft-start</text>
+          <text x="438" y="433" text-anchor="middle" class="svg-sub">holds power until the CM5 confirms it has halted</text>
+
+          <path d="M 312 372 L 312 296" class="svg-line-a" marker-end="url(#bhc)"/>
+          <text x="320" y="340" class="svg-arc">13.8 V · 23 A</text>
+          <path d="M 530 372 L 530 174" class="svg-line" marker-end="url(#bh)"/>
+          <text x="538" y="340" class="svg-sub">analog rails</text>
+          <path d="M 620 372 L 620 174" class="svg-line" marker-end="url(#bh)"/>
+          <text x="628" y="340" class="svg-sub">digital rails</text>
+
+          <text x="14" y="464" class="svg-sub">Boards 2–8 are 100 × 100 mm. Digital hops use shielded FFC; RF hops use SMA pigtails.</text>
+        </svg>
+      </div>
+      <figcaption>Board partitioning. The hatched barrier is the design's load-bearing feature — put the codec on the wrong side of it and the receiver hears the SoC.</figcaption>
+    </figure>
+
+    <div class="boards">
+      <div class="board">
+        <div class="board-hd"><span class="board-no">01</span><span class="board-nm">PA module — 100 W</span></div>
+        <p>Push-pull LDMOS on 13.8 V — an RD100HHF1 pair, or two RD70HHF1 if sourcing forces it — with temperature-compensated bias and a broadband output transformer. Dissipates ~100 W, so it bolts straight to the chassis heatsink with a thermistor in the bias loop and a fan above it. Bias is sequenced <em>after</em> the T/R relay settles and dropped <em>before</em> it releases.</p>
+        <div class="board-meta"><span>4 layer</span><span>2 oz</span><span>heatsink mount</span><span>13.8 V · 23 A</span></div>
+      </div>
+      <div class="board">
+        <div class="board-hd"><span class="board-no">02</span><span class="board-nm">LPF + SWR</span></div>
+        <p>Six low-pass filters rated for 100 W — T94-2 and T106-2 cores, 500 V C0G capacitors, and relays with contacts that will actually carry 2 A RF. Directional coupler feeds the SWR bridge and the protection trip.</p>
+        <div class="board-meta"><span>4 layer</span><span>2 oz copper</span><span>HV spacing</span></div>
+      </div>
+      <div class="board">
+        <div class="board-hd"><span class="board-no">03</span><span class="board-nm">BPF preselector</span></div>
+        <p>Band-pass filter bank on relays, driven over isolated I²C. Receive-side only, so it stays small-signal. The least interesting board in the set and the one to port wholesale from the T41.</p>
+        <div class="board-meta"><span>2 layer</span><span>port from T41</span></div>
+      </div>
+      <div class="board">
+        <div class="board-hd"><span class="board-no">04</span><span class="board-nm">RF + codec</span></div>
+        <p><span style="background:#FFE680;padding:0 .15em;"><strong>As built (item 27, 2026-08-31): a direct-sampling ADC, an ECP5 FPGA doing down-conversion and up-conversion, an AD9744 transmit DAC, the audio codec, and the isolation barrier — no detector, no exciter mixer, and no local oscillators.</strong></span> The original description read: Tayloe detector and exciter, two Si5351A synthesizers on a 0.5 ppm TCXO for independent RX and TX VFOs, digital step attenuators, and both converters. The board that decides how the radio sounds — and the one revision B replaces with an ADC and FPGA.</p>
+        <div class="board-meta"><span>4 layer</span><span>solid analog gnd</span><span>guard ring</span></div>
+      </div>
+      <div class="board">
+        <div class="board-hd"><span class="board-no">05</span><span class="board-nm">Compute carrier</span></div>
+        <p><span style="background:#FFE680;padding:0 .15em;"><strong>As built: no CM5 socket.</strong> Item 25 (2026-08-29) moved the CM5 onto Raspberry Pi's official IO Board, and board 5 became the interconnect that plugs into it; item 4 (2026-09-15) replaced the Pico 2 module with a bare RP2350B. The module config is 16 GB RAM / 64 GB eMMC.</span> Originally: CM5 socket, 32 GB eMMC, RP2350 with its PIO pins fanned to the isolators, USB-C gadget port for CAT, and a shield-can footprint over the whole module.</p>
+        <div class="board-meta"><span>6 layer</span><span>shield can</span><span>controlled Z</span></div>
+      </div>
+      <div class="board">
+        <div class="board-hd"><span class="board-no">06</span><span class="board-nm">Display adapter</span></div>
+        <p>DSI breakout and backlight boost for a 7″ 1280 × 800 IPS panel, plus a rear-panel HDMI console jack fed from the CM5's second output — plug in any shack monitor and the UI re-lays itself out as a big-screen console (see the display design document). Keep the backlight converter off the RF ground and pin its switching frequency somewhere harmless.</p>
+        <div class="board-meta"><span>2 layer</span><span>DSI pair matching</span></div>
+      </div>
+      <div class="board">
+        <div class="board-hd"><span class="board-no">07</span><span class="board-nm">Front panel</span></div>
+        <p>Four optical encoders, eighteen keys, and MCP23017 expanders — wired to the RP2350, not the CM5, so debounce and event ordering stay deterministic.</p>
+        <div class="board-meta"><span>2 layer</span><span>to RP2350</span></div>
+      </div>
+      <div class="board">
+        <div class="board-hd"><span class="board-no">08</span><span class="board-nm">Power + supervisor</span></div>
+        <p>13.8 V in on Powerpoles, with the 23 A PA feed kept as a short heavy path that never touches signal ground. Separate analog and digital domains with LDO post-regulation on everything analog, soft-start, reverse-polarity and over-voltage protection, and the shutdown handshake: the button asks, the application saves and halts, the supervisor then cuts power.</p>
+        <div class="board-meta"><span>4 layer</span><span>2 oz</span><span>23 A path</span><span>soft-start</span></div>
+      </div>
+    </div>
+
+    <h3>What 100 watts changes</h3>
+    <ul>
+      <li><strong>The supply becomes a design problem.</strong> 23 A through the chassis is a magnetic field and a ground-drop waiting to couple into a receiver that is trying to hear microvolts. Keep the PA feed short, heavy, and physically separated from everything else, and never let return current share a path with signal ground.</li>
+      <li><strong>Heat becomes a duty-cycle question.</strong> ~100 W dissipated needs a real finned heatsink and forced air. Follow the commercial precedent and derate power on high-duty digital modes rather than pretending the thermal design covers continuous key-down.</li>
+      <li><strong>Protection stops being advisory.</strong> At 20 W a bad match is a warm evening; at 100 W it is a dead pair of finals. VSWR foldback, over-temperature, and over-current all live on the RP2350 with a hardware trip path that does not consult the CM5.</li>
+      <li><strong>ALC becomes worth building.</strong> Slow loop on the CM5 — read forward power, trim drive per band — sitting on top of the fast hardware trip. Phoenix's config already carries <code>PowerCal_100W_Psat_mW</code> and <code>PA100Wactive</code> fields, so the calibration model ports directly.</li>
+      <li><strong>Transmit desense gets serious.</strong> 100 W radiating a few centimeters from a DSI cable and an unshielded encoder harness will find every gap in the digital island. Budget for RF gasketing and feedthrough capacitors on every wire leaving the shielded volume.</li>
+    </ul>
+
+    <h3>Suggested build order</h3>
+    <ol>
+      <li><span style="background:#FFE680;padding:0 .15em;"><strong>Still right for bring-up, but no longer the design order.</strong> Rule&nbsp;#1 (2026-08-31) separated the two: boards 5 and 8 are the <em>hub</em> boards and are now drawn <em>last</em>, against frozen contracts, because drawing them first is what cost this project two discarded schematics and layouts. See <code>kestrel-work-order.md</code>, Stages C, D and G.</span> <strong>Boards 5 and 8 first</strong>, with a signal generator standing in for the RF chain. This proves the CM5 boots, the SPI sample link runs at rate, and the shutdown handshake works — the three things that would invalidate the whole architecture.</li>
+      <li><strong>Board 4 next</strong>, receive-only. You can hear signals at this point and start measuring the EMC problem while it is still cheap to fix.</li>
+      <li><strong>Boards 3, 7, 6</strong> to make it a usable receiver. Stop here and operate it for a month.</li>
+      <li><strong>Board 2, then board 1 last</strong> — and drive the PA from a bench signal generator into a dummy load before it ever sees the transceiver. Never build the transmitter before the T/R sequencer has been on a scope.</li>
+    </ol>
+  </section>
+
+  <!-- ============ 4. SOFTWARE ============ -->
+  <section>
+    <h2>Software architecture</h2>
+
+    <p>One C++20 CMake build targeting <code>linux-arm64</code>, structured as a port of Phoenix. Abstract HAL interfaces replace the link-time mock substitution Phoenix's CMake tests rely on — the same objects run against real hardware or simulated hardware with no conditional compilation at all.</p>
+
+<pre><code>software/
+├─ core/           <span class="cmt">// RadioConfig, band plan, units, event types</span>
+├─ statemachines/  <span class="cmt">// StateSmith output — same .drawio files as Phoenix</span>
+├─ dsp/            <span class="cmt">// Phoenix kernels ported; FFTW3f; NEON where measured</span>
+├─ hal/            <span class="cmt">// IRfBoard, ILpfBoard, IBpfBoard, ICodec, IFrontPanel</span>
+├─ hal_hw/         <span class="cmt">// SPI/I2C impls, RP2350 link protocol</span>
+├─ hal_sim/        <span class="cmt">// simulated boards + synthetic I/Q sources</span>
+├─ cat/            <span class="cmt">// Kenwood TS-480 emulation — ported from Phoenix</span>
+├─ storage/        <span class="cmt">// nlohmann/json persistence, versioned</span>
+├─ ui/             <span class="cmt">// Qt 6 / QML, GL waterfall — runs on Windows too</span>
+├─ app/            <span class="cmt">// composition root, RT thread setup</span>
+└─ tests/          <span class="cmt">// GoogleTest — Phoenix's suite, ported</span></code></pre>
+
+    <h3>What carries over as code</h3>
+    <p>This is the payoff of the language decision: Phoenix's test suite already compiles the DSP chain on desktop machines through <code>arm_functions.c</code> shims, so <strong>the chain ports rather than being rewritten</strong> — and on the Cortex-A76, CMSIS-DSP's NEON build keeps the same <code>arm_*</code> API. The state machines regenerate from the same <code>.drawio</code> diagrams. CAT and its 133 tests move near-verbatim.</p>
+
+    <div class="scroller">
+      <table>
+        <caption>Feature mapping. Most rows are ports; one entry gets materially better, one materially worse.</caption>
+        <thead>
+          <tr><th>Phoenix</th><th>Kestrel</th><th>Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlead">StateSmith C output</td><td class="part">Same generated sources</td><td><span class="chip chip-ok">unchanged</span></td></tr>
+          <tr><td class="rowlead">Interrupt FIFO in <code>Loop.cpp</code></td><td class="part">Lock-free event queue</td><td><span class="chip chip-ok">port</span></td></tr>
+          <tr><td class="rowlead">CMSIS-DSP <code>arm_*</code> calls</td><td class="part">CMSIS-DSP NEON, same API</td><td><span class="chip chip-ok">port</span></td></tr>
+          <tr><td class="rowlead">RA8875 over SPI, 45% CPU</td><td class="part">7″ DSI + HDMI console, GPU composited</td><td><span class="chip chip-ok">much better</span></td></tr>
+          <tr><td class="rowlead"><code>ED</code> struct to EEPROM</td><td class="part">JSON on eMMC, versioned</td><td><span class="chip chip-ok">better</span></td></tr>
+          <tr><td class="rowlead">SDL simulator</td><td class="part">Qt desktop app over the sim HAL</td><td><span class="chip chip-ok">seeded from Phoenix's</span></td></tr>
+          <tr><td class="rowlead">Instant power-on</td><td class="part">~4 s Linux boot</td><td><span class="chip chip-crit">worse</span></td></tr>
+          <tr><td class="rowlead">657 GoogleTest cases</td><td class="part">GoogleTest, same vectors</td><td><span class="chip chip-ok">ports with the code</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 5. RT DISCIPLINE ============ -->
+  <section>
+    <h2>Holding the deadline on Linux</h2>
+
+    <p>The DSP thread gets 10.67 ms per 2048-sample block at 192 kHz. Hitting that reliably is not about raw speed — there is roughly twelve times more compute than needed — it is about keeping Linux out of the way and the bug classes the Teensy suffered from out of the code. Five rules, all enforceable:</p>
+
+    <ol>
+      <li><strong>Zero steady-state allocation.</strong> Pre-allocate every buffer at startup; no <code>new</code> below the UI layer; lock-free ring buffers between the sample thread and everything else. An allocator call in the hot path is a latency lottery ticket regardless of language.</li>
+      <li><strong>Sanitizers stay on in CI, forever.</strong> ASan and UBSan on every push, <code>-Wall -Wextra -Werror</code>. The Teensy shipped a DMAMEM NaN bug because it had no MMU and no sanitizers; the CM5 has both, and they turn Phoenix's worst bug class into a build failure.</li>
+      <li><strong>Pin and isolate.</strong> Boot with <code>isolcpus=3 nohz_full=3 rcu_nocbs=3</code>, move IRQ affinity off core 3, and put the DSP thread there at <code>SCHED_FIFO</code> priority 80. Call <code>mlockall(MCL_CURRENT|MCL_FUTURE)</code> so no page in the hot path can fault.</li>
+      <li><strong>Per-kernel budgets in CI.</strong> Google Benchmark gates each ported kernel against its share of the block budget, so the deadline is enforced kernel-by-kernel rather than discovered at integration.</li>
+      <li><strong>Profile before hand-vectorizing.</strong> CMSIS-DSP's NEON build keeps Phoenix's <code>arm_*</code> API; reach for raw intrinsics only where measurement says the budget needs them, and keep a portable path so the desktop simulator still builds on x64.</li>
+    </ol>
+
+    <div class="note">
+      <h4>Budget check</h4>
+      <p>A Cortex-A76 core reaches roughly 38 GFLOP/s FP32 against the Cortex-M7's 1.2 — about 30× on paper. Derating for cache behavior still leaves well over 10× usable headroom over what Phoenix needs at 50% Teensy load. Practically: the entire Phoenix receive chain costs about 1.1 ms of the 10.67 ms budget, which is what pays for 768 kHz spectrum, real spectral-subtraction noise reduction, and a second receiver if you want one.</p>
+    </div>
+
+    <h3>The FFT</h3>
+    <p><strong>FFTW3, single precision.</strong> It is the best FFT on this core, it is GPL like the project, and it removes an entire work item the earlier C# plan had to carry (writing one). Plan-once at startup, execute in the block loop, zero allocation in steady state.</p>
+  </section>
+
+  <!-- ============ 6. RISKS ============ -->
+  <section>
+    <h2>What will actually go wrong</h2>
+
+    <div class="scroller">
+      <table>
+        <caption>Ordered by how likely each one is to end the project rather than merely delay it.</caption>
+        <thead>
+          <tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowlead">Self-generated RFI. A CM5 has DDR at 4267 MT/s, several switching regulators, and a DSI link, sitting centimeters from an HF front end. This is the one that sinks the project.</td>
+            <td><span class="chip chip-crit">critical</span></td>
+            <td>Codec on the analog side; digital isolators at the only crossing; shield can over the module; separate ground pours joined at one point; fixed-frequency bucks with spread spectrum <em>disabled</em> and harmonics planned out of band; ferrites on every conductor crossing the barrier. Budget a full board spin for this.</td>
+          </tr>
+          <tr>
+            <td class="rowlead">Transmit desense and RF ingress. 100 W leaving the box finds its way back into the DSI cable, the encoder harness, and the codec's clock line.</td>
+            <td><span class="chip chip-crit">critical</span></td>
+            <td>Feedthrough capacitors on every conductor leaving the shielded volume, RF gasketing on the lid, common-mode chokes on the DSI and FFC runs, and a genuinely good chassis bond. Test at full power on every band into a dummy load before believing any receive measurement.</td>
+          </tr>
+          <tr>
+            <td class="rowlead">PA failure from a bad match or a sequencing bug. At 100 W this is expensive and instant.</td>
+            <td><span class="chip chip-crit">critical</span></td>
+            <td>VSWR foldback, over-current and over-temperature trips all in RP2350 firmware with a hardware latch behind them — no path through Linux, no path through the CM5. Bias sequenced after the relay settles; dropped before it releases. Scope the sequence before the first key-down.</td>
+          </tr>
+          <tr>
+            <td class="rowlead">Linux is not an RTOS. Scheduler jitter, thermal throttling, and IRQ storms all show up as audio clicks.</td>
+            <td><span class="chip chip-warn">high</span></td>
+            <td>Core isolation as above, plus a PREEMPT_RT kernel if measurement demands it. Instrument block-time percentiles from day one and treat p99.9 as the number that matters.</td>
+          </tr>
+          <tr>
+            <td class="rowlead">Filesystem corruption on unclean power loss.</td>
+            <td><span class="chip chip-warn">high</span></td>
+            <td>Read-only rootfs with an overlay; configuration on its own small partition written atomically; eMMC rather than SD. The supervisor on board 7 must never cut power before the CM5 says it has halted.</td>
+          </tr>
+          <tr>
+            <td class="rowlead">Boot time. Four seconds from cold, against the Teensy's instant on.</td>
+            <td><span class="chip chip-ok">accepted</span></td>
+            <td>The RP2350 is alive in milliseconds — it holds the radio in a safe receive state and paints a splash while Linux comes up. Prefer suspend over full power-down between sessions.</td>
+          </tr>
+          <tr>
+            <td class="rowlead">A C++ memory bug — the Teensy's DMAMEM NaN class of defect — corrupting the DSP chain.</td>
+            <td><span class="chip chip-ok">managed</span></td>
+            <td>Rules 1 and 2 above make it not happen rather than make it short. A one-block output underrun is a faint click, not a fault — and nothing on the transmit-timing path is exposed to it at all.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 7. FIRST MOVE ============ -->
+  <section>
+    <h2>The first thing to build</h2>
+     <p><span style="background:#FFE680;padding:0 .15em;"><strong>Still true, and still not done.</strong> This spike is now <strong>Stage A</strong> of the work order and the project's one go/no-go gate: 99.9th-percentile block time under 5 ms across 24 hours. The hardware arrived 2026-08-31; the measurement has not been run. Every board design still rests on it.</span></p>
+
+    <p>Not a board. Before committing to any of this, spend a weekend on a <strong>de-risking spike</strong> that costs about $150 and answers the only genuinely open question: how much scheduling jitter does Linux on this hardware actually have under a real DSP load?</p>
+
+    <ul>
+      <li>A Pi 5 dev board, a $12 I²S ADC breakout, and a signal generator.</li>
+      <li>Build Phoenix's receive chain — RF gain, I/Q correction, Fs/4 shift, decimate-by-8, convolution filter, AGC, demodulate — for <code>linux-arm64</code>. The code already compiles on desktop through the test suite's shims, so this is mostly a build-system exercise.</li>
+      <li>Feed it the golden I/Q vectors already sitting in <code>code/test/mock_I_data_IQcorrected.c</code> and confirm bit-comparable output against the C.</li>
+      <li>Run it for 24 hours and plot the block-time distribution. If p99.9 sits under 5 ms with zero allocations, the architecture is sound and the board work is justified.</li>
+    </ul>
+
+    <p>If that spike fails, you have lost a weekend. If it passes, everything downstream is ordinary engineering — eight boards and a large but conventional C++ application, most of it ported, on the order of six to twelve months solo.</p>
+  </section>
+
+  <footer>
+    Kestrel HF Transceiver · architecture study, revision A<br>
+    Derived from the Phoenix firmware for the T41-EP V12 · GPLv3<br>
+    Palette: navy and copper, after bare copper on dark soldermask
+  </footer>
+
+</div>

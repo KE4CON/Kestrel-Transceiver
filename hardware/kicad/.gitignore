@@ -1,0 +1,11 @@
+# KiCad working files that never belong in git
+*-backups/
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.kicad_prl
+_autosave-*
+fp-info-cache
+~*.lck
+*.lck
+.history/
+board*/*.pdf
