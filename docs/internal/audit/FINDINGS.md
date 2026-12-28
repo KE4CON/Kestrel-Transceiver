@@ -70,5 +70,5 @@ Recover from a missing peripheral while keeping transmit disabled until delibera
 
 ## 2026-12-28 — Document cross-check: shielding plan against the receiver decision
 Scope: Strategy Chapter 7 against decision-audit item 27, plus the board 4 text in the Board Book and work order. Not covered: any other chapter or document.
-- ◐ Chapter 7 did not cover the FPGA and converters on board 4 — requirement written (PR #PRNUM). Open: design and measurement (build log open item 32). No regression test: document-only change.
+- ◐ Chapter 7 did not cover the FPGA and converters on board 4 — requirement written (PR #3). Open: design and measurement (build log open item 32). No regression test: document-only change.
 

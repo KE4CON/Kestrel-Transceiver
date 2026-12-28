@@ -8,7 +8,7 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-28 — Shielding for board 4
 
-- **Added a shield fence to the plan for board 4 (PR #PRNUM).** Board 4 now holds a fast converter and a programmable chip next to the antenna signal, and the shielding plan had not caught up. This is a design requirement; nothing is built or measured yet.
+- **Added a shield fence to the plan for board 4 (PR #3).** Board 4 now holds a fast converter and a programmable chip next to the antenna signal, and the shielding plan had not caught up. This is a design requirement; nothing is built or measured yet.
 
 ## 2026-12-19 — Engineering foundation
 
