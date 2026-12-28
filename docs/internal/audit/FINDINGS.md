@@ -67,3 +67,8 @@ Registration only: `standards/`, the CLAUDE.md import, this ledger, the changelo
 ## 2026-12-19 | P17 review pending
 
 Recover from a missing peripheral while keeping transmit disabled until deliberately enabled. Record assistance needed and results before claiming verification.
+
+## 2026-12-28 — Document cross-check: shielding plan against the receiver decision
+Scope: Strategy Chapter 7 against decision-audit item 27, plus the board 4 text in the Board Book and work order. Not covered: any other chapter or document.
+- ◐ Chapter 7 did not cover the FPGA and converters on board 4 — requirement written (PR #PRNUM). Open: design and measurement (build log open item 32). No regression test: document-only change.
+

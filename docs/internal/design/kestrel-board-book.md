@@ -423,6 +423,11 @@ chosen, not discovered.
   ordinary tier — through-hole, SOIC, TSSOP, 0805 and larger — is hand-soldered.
   The analog guard ring and ground partitioning come from the layout, not from
   builder skill.
+- **A shield fence on the board (planned, 2026-12-28).** The fast converter
+  and the FPGA share this board with the antenna signal, so the receive input
+  side gets a stock stamped fence with a snap-on lid (the lid needs no
+  soldering), with the FPGA kept outside it. Parts and layout are not chosen
+  yet; see the Strategy, Chapter 7, open question E8.
 - **Bring-up is receive-only and early:** board 4 is the third board
   alive (after 5 and 8), and the radio operates as a receiver for a
   month before any transmitter exists — with the birdie survey
@@ -437,7 +442,8 @@ adversarial strength; sample clock chosen.
 **Open at the board 4 detail pass (Stage C):** the exact ADC part; the gain or
 attenuation stage ahead of it, and whether a further preselector stage lives on
 this board; the DAC's clock rate; whether the Si5351s survive at all (G17); the
-second receiver's hardware; and the **receive power budget**, since a 125 MSPS
+second receiver's hardware; the **shield fence arrangement** (Strategy
+Chapter 7, question E8); and the **receive power budget**, since a 125 MSPS
 converter plus an FPGA draws materially more than the parts they replaced, and
 this is also a field radio. **Interface A's channel list** (work order B3) is
 the contract this board is drawn against, and it is written first.
@@ -902,6 +908,7 @@ front-end review) for their boards' chapters.
 
 | Rev | Date | Change |
 |---|---|---|
+| 1.3 | 2026-12-28 | Board 4: added the planned on-board shield fence that keeps the FPGA away from the receive input (Strategy Ch. 7, open question E8). |
 | 1.2 | 2026-08-29 | **Board 5's architecture reversed** (decision-audit item 25): the CM5 module moves off this board entirely onto the official Raspberry Pi CM5 IO Board; this board is redefined as a GPIO/DSI interconnect. Chapter rewritten throughout (title, "what it does," "how it is assembled," "where it stands") after four real routing attempts confirmed the CM5 connector's own pad geometry as the wall, not board size or layer count. New open items recorded: schematic/layout rework, a new IO-Board-specific noise-isolation question (RF containment, shielded interconnect, single-point grounding), and enclosure compute-deck sizing now following the IO Board's fixed outline. |
 | 1.1 | 2026-08-29 | Updated three chapters that had gone stale against the book's own charter. Board 5: pin maps ratified 2026-08-28 (catching a real wiring error along the way), layout underway, moved to six copper layers. Board 8: the "five pending decisions" flagged at first edition were actually all decided the same day; schematic since drawn, ratified, and in layout with the 23 A star ground real in copper. Board 9: the owner's new External Tuner mode requirement added (bypass an LDG-class external unit — no new hardware, firmware only), with its open mismatch-protection question noted. |
 | 1.0 | 2026-08-26 | First edition: nine board chapters plus the shared-practices chapter, written as the engineering companion the step-by-step assembly instructions will build on, one board at a time, in the Phase 5 order. Board 8's chapter honestly flags its five pending decisions rather than presenting a moving target as settled. |
