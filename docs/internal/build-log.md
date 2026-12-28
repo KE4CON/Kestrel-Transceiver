@@ -28,6 +28,22 @@ entries go at the top, right under "Open items."
 
 ---
 
+## 2026-12-28 (b) — Safeguards against working from the archive
+
+**Phase:** pre-Phase-0 (design/planning) — no change to the plan.
+
+**Did:** a session pulled from `Kestrel-Archive` and called it current, because
+a local folder still had the old `Kestrel.git` address and GitHub forwards it to
+the archive. Added the live-repository rule to `CLAUDE.md`.
+
+**Why:** the forwarding is silent, so the check has to be deliberate.
+
+**Decided:** all work uses `Kestrel-Transceiver`. The archive is read-only
+history. (Owner, 2026-12-28.)
+
+**Waiting on:** the Windows laptop's Kestrel folder needs checking for the old
+address and for unsent work.
+
 ## 2026-12-28 — Shielding plan brought up to date for direct sampling
 
 **Phase:** pre-Phase-0 (design/planning) — no change to the plan.
