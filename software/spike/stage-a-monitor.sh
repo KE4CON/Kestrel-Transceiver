@@ -17,7 +17,7 @@ INTERVAL="${2:-30}"
 
 if ! command -v vcgencmd >/dev/null 2>&1; then
     echo "vcgencmd not found. Install it with:"
-    echo "  sudo apt install -y libraspberrypi-bin"
+    echo "  sudo apt install -y raspi-utils"
     exit 1
 fi
 

@@ -6,6 +6,10 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ---
 
+## 2026-12-28 — Stage A guide corrected
+
+- **Fixed two mistakes in the 24-hour timing test guide (PR #5).** The setup step now installs a package that exists on the current Raspberry Pi OS, and the overheating check no longer prints a line after a good run. Not yet tried on the Compute Module 5.
+
 ## 2026-12-28 — One live repository
 
 - **Added a rule that all work uses `KE4CON/Kestrel-Transceiver` (PR #4).** The old address quietly leads to the archive, and work was once read from there by mistake.

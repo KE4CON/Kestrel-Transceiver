@@ -28,6 +28,26 @@ entries go at the top, right under "Open items."
 
 ---
 
+## 2026-12-28 (c) — Two mistakes in the Stage A guide fixed
+
+**Phase:** Stage A — the Phase 0 gate, still not run.
+
+**Did:** read the Stage A guide and scripts before recommending the test as the
+next step, and fixed two mistakes (PR #5). Step 2.3 installed
+`libraspberrypi-bin`, which is not in Raspberry Pi's package list for the
+current Raspberry Pi OS (Trixie); it now installs `raspi-utils`, which is listed
+for both Trixie and the older Bookworm. The overheating check in Part 7 printed
+the log's heading line even on a good run, which the guide would have read as an
+invalid result; it now skips that line. Rebuilt the guide's PDF.
+
+**Why:** the first mistake stops the setup, and the second could have thrown
+away a good 24-hour run.
+
+**Decided:** nothing new.
+
+**Waiting on:** bench time for Stage A (open item 26). The corrected steps have
+not been tried on the CM5.
+
 ## 2026-12-28 (b) — Safeguards against working from the archive
 
 **Phase:** pre-Phase-0 (design/planning) — no change to the plan.

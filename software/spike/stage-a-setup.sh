@@ -66,7 +66,7 @@ if command -v vcgencmd >/dev/null 2>&1; then
     echo "  0x0 means never throttled. Anything else, see the troubleshooting"
     echo "  section of the Stage A instructions before trusting a result."
 else
-    echo "vcgencmd not found — install with: sudo apt install -y libraspberrypi-bin"
+    echo "vcgencmd not found — install with: sudo apt install -y raspi-utils"
 fi
 echo
 

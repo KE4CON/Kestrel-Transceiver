@@ -72,3 +72,7 @@ Recover from a missing peripheral while keeping transmit disabled until delibera
 Scope: Strategy Chapter 7 against decision-audit item 27, plus the board 4 text in the Board Book and work order. Not covered: any other chapter or document.
 - ◐ Chapter 7 did not cover the FPGA and converters on board 4 — requirement written (PR #3). Open: design and measurement (build log open item 32). No regression test: document-only change.
 
+## 2026-12-28 — Read-through of the Stage A guide and scripts
+Scope: `stage-a-instructions.md` and `software/spike/`, checked against Raspberry Pi's package lists and a made-up temperature log. Not covered: any run on the CM5.
+- ◐ Step 2.3 and both scripts named a package missing from Raspberry Pi OS Trixie — replaced with `raspi-utils` (PR #5). Open: confirm on the CM5. No regression test: document and message text only.
+- ◐ The Part 7 overheating check printed the heading line on a clean log — corrected (PR #5). Checked by hand: a clean log prints nothing, a throttled reading prints. No automated test.
