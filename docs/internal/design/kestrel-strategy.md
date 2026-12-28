@@ -2050,6 +2050,33 @@ talks to Zone D only through the isolation barrier — ADuM isolators,
 I²S/TDM and I²C only, one isolated rail, no shared ground (per the
 interface spec).
 
+**Board 4's own digital noise (added 2026-12-28).** The paragraph above was
+written when board 4 was a quadrature detector feeding audio-rate
+converters. Since the direct-sampling decision (decision-audit item 27,
+2026-08-31) board 4 also carries a fast analog-to-digital converter (ADC)
+sampling at 122.88 million samples per second, a field-programmable gate
+array (FPGA), the transmit digital-to-analog converter (DAC) and the sample
+clock. That puts a noise source inside Zone A, a short way from the most
+sensitive signal in the radio. Neither the board 5 can nor the isolation
+barrier helps: both stand between board 4 and the rest of the radio, not
+between the FPGA and board 4's own input.
+
+Requirements for the board 4 detail pass (board 4 is not drawn; no can part
+number, size or layout is chosen yet):
+
+- **A stock shield can over the receive input side** (stamped fence plus
+  snap-on lid): the signal path up to the ADC input, and the sample clock.
+- **The FPGA outside that fence**, in its own compartment or can if the
+  layout allows. A fence with internal walls is one way to do both.
+- **Fence footprints in the first layout**, even if a lid ends up being left
+  off. Leaving a lid off costs nothing; adding a fence later costs a board
+  spin.
+- **The ground plane unbroken under the fence**, signals crossing the fence
+  line routed between ground planes, and FPGA supply rails filtered where
+  they cross, the same treat-it-at-the-boundary rule as everywhere else.
+- **Heat checked before the lids are chosen.** A closed can over a part that
+  runs warm traps its heat.
+
 **Zone P — the power compartment (boards 1 and 2 + heatsink).** The PA and
 LPF live in their own metal sub-enclosure bolted to the chassis heatsink.
 At +50 dBm internally, even −60 dB of leakage is still a milliwatt —
@@ -2073,7 +2100,7 @@ last line against both leakage out and ingress in.
 
 | Zone | Name | Boards | Note |
 |---|---|---|---|
-| **A** | RF compartment | Board 3 (BPF), Board 4 (RF + codec) | Its own local shield wall/partition against Zone P, still an open item (§3) |
+| **A** | RF compartment | Board 3 (BPF), Board 4 (RF, converters, FPGA, codec) | Its own local shield wall/partition against Zone P, still an open item (§3). Board 4 also needs its own on-board shield fence (§2, open question E8) |
 | **D** | Digital island | Board 5 (Compute carrier), Board 6 (Display adapter)*, Board 7 (Front panel)* | Board 5 alone gets the CM5+RP2350 shield can; 6/7 are satellites, not inside it |
 | **P** | Power compartment | Board 1 (100 W PA), Board 2 (LPF/SWR — filter, control, TR-carrier sub-boards) | Own metal sub-enclosure, bolted to the chassis heatsink |
 | **C** | Chassis | — | The enclosure itself; not a populated board |
@@ -2603,7 +2630,9 @@ before board 4 bring-up.
   *empty* as the A/B baseline, GPS powered and tracking, and the
   amplifier key line cycling into a dummy relay load. Catalog each spur
   against the
-  switching-frequency spreadsheet (§5). Acceptance: no spur above the
+  switching-frequency spreadsheet (§5). Once board 4 is in the radio, add its
+  FPGA idle and processing, and repeat with the board 4 shield lid off to see
+  what the can is actually doing. Acceptance: no spur above the
   terminated noise floor attributable to the radio itself on any amateur
   band. Repeat after every enclosure or board change — the survey is a
   regression test and its results ledger lives in `docs/internal/audit/`.
@@ -2645,6 +2674,7 @@ before board 4 bring-up.
 | **Ferrite kit, specified not assorted** (§4 cable choke plan): **10× FT240-31** (one size covers both roles — FT140-31 verified effectively unobtainable at mainstream distributors 2026-08-18, and the larger core substitutes everywhere at a better qty-10 price), ~10× Fair-Rite 0443-series mix-43 hinged clip-ons in 2–3 cable diameters, plus one sheet of adhesive flexible ferrite (fallback stock for tight ribbons) | ~$100–110 | With the EMC bench kit purchase (open item 9) — generic parts, no reason to wait for layout; verified sources in `hardware/kestrel-new-parts.md` |
 | Flat-cable ferrite cores for the DSI and board 6 ribbons, 2–3× (§4 internal-ribbons table) | ~$10–20 | **At board 6 detail** — aperture is sized to the actual ribbon width, so these alone wait for layout |
 | Board-5 stock SMT shield can (standard catalog footprint, ordered with the board 5 BOM) | ~$10–30 | Board 5 assembly |
+| Board-4 stock shield can or cans (§2) | Not yet priced | Board 4 assembly |
 | Honeycomb vent panel (stock catalog part, sized to the fan cutout) | ~$15–30 | Enclosure order |
 | Enclosure ordered in a stock conductive finish | Finish decision, small delta | Enclosure order |
 | One spare board-4/5 spin explicitly budgeted for EMC findings | One fab run | After V1–V3 |
@@ -2664,6 +2694,7 @@ the rest of the line items visible so they land in the project ledger
 | E5 | Does the HDMI console survive V4 at 100 W, or does it carry a power restriction? | V4 |
 | E6 | Feedline common-mode choke: ship guidance only, or offer/include one? | User documentation phase |
 | E7 | Wire/cable management (§4): connector part numbers, cable-assembly lengths, and chassis tie-down point placement for the newly-general "every inter-board link is connectorized, off-the-shelf" rule. Now also carries a serviceability requirement (§3): board 5/8 connectors should favor facing down, toward a removable bottom access panel, so the digital deck stays reachable without unstacking the PA and RF/LPF tiers above it | Board 4/5/7/8 layout + enclosure drawing (same dependency as E1) |
+| E8 | Board 4 shield fence (§2): one can or separate compartments, where the fence line runs between the ADC's input and the FPGA, heat under a closed lid, and lid height against the tier spacing | Board 4 detail pass (work order Stage B) |
 
 ## Chapter 8 — Board 5: Compute Carrier
 
@@ -4504,6 +4535,7 @@ email (which display driver board variant and panel interface option):
 
 | Rev | Date | Change |
 |---|---|---|
+| 1.51 | 2026-12-28 | Chapter 7 brought up to date with direct sampling: board 4 now carries a fast ADC, an FPGA, the transmit DAC and the sample clock inside Zone A, which the shielding plan did not cover. Added requirements for an on-board shield fence (§2), a birdie-survey step (§7), a cost line (§8) and open question E8 (§9). Nothing designed or measured yet. |
 | 1.50 | 2026-08-29 | Board 9 gains a stated external-tuner-bypass requirement (owner request): confirmed the existing hardware (single antenna jack, bypass relay) already supports patching in an external unit (LDG named as the example); added the missing firmware half — a persistent, operator-selected External Tuner mode that holds bypass and repurposes the TUNE key to fire the already-planned low-power test carrier for the external tuner's own use. New open question filed for the board 9 detail pass: whether SWR foldback needs to relax during that assisted tune cycle. |
 | 1.49 | 2026-08-28 | **Layout ratified.** The owner approved `Kestrel-Layout-Ratification-Memo` after the verification pass it records: against the CM5IO vendor netlist, VBUS_EN found mis-wired (an enable output, not a sense input — now NC) and the Ethernet MDI ESD arrays added (2× RT9742SNGV-class, a first-placement short between pairs 1/2 caught by the Connection Report method); R_ILIM computed from the AP2552/53 equations (R41 13.0 kΩ ≈ 1.6 A host, R43 10.5 kΩ ≈ 2.0 A M.2); the board 8 rail-copy audit passed; the three PROPOSED pin maps cross-checked pin-by-pin (GPIO4/5 is UART2 in Pi-5/RP1 naming — notes fixed, no wiring). **Interface Q1 closed** with the drawn 22-pin G-S-G map; the ratification-status note added to Chapter 6; the PROPOSED flags struck from sheets B5-02/03/04. ERC zero errors both boards. **Layout (F8) begins.** |
 | 1.48 | 2026-08-27 | **Pre-layout detail pass executed on the schematics** (plan Rev 0.6; all sheets remain ERC zero-error): **board 8 Q4 closed** (SCR crowbar, ~16 V trip, blows the fuse) and **Q5 closed** (LM5050-1 + IRLB3034 ideal diode — 0.74 W at 23 A); board 5 gains its **third TPS54560B** (3.3 V rail; the 1.8 V rail deleted as needless) and a **second AP2553W6** gating M.2 power; the **isolated field-side supply drawn** (SN6505B + Würth 750313638 + MCP1804, 420 kHz registered in E3 with its order-9 80 m note); Interface A's FFC corrected to carry **GND_ISO returns** bracketing the 3V3_ISO pair; **three TPD4EUSB30 ESD arrays** added per the CM5 IO reference (both USB ports + HDMI slow lines; TMDS direct, as the vendor does); buck **compensation recomputed by the TI method at 840 kHz** for every rail (the 5 V rails' 16.2 kΩ/4.7 nF/22 pF replace naively rescaled values — the guess was 2× off) and the Eco-mode light-load caveat registered in E3. |

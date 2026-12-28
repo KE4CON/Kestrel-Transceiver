@@ -28,6 +28,26 @@ entries go at the top, right under "Open items."
 
 ---
 
+## 2026-12-28 — Shielding plan brought up to date for direct sampling
+
+**Phase:** pre-Phase-0 (design/planning) — no change to the plan.
+
+**Did:** compared Kestrel with another kit transceiver project,
+which prompted a check of the shielding plan. Strategy Chapter 7 still
+described board 4 as "RF + codec" and did not mention the FPGA or the fast
+converters that direct sampling put on that board on 2026-08-31. Added the
+requirement for an on-board shield fence to Strategy Chapter 7 (Rev 1.51), the
+Board Book (Rev 1.3) and the work order.
+
+**Why:** the board 5 can and the isolation barrier do nothing about noise made
+on board 4 itself, and board 4 is not drawn yet, so this is the cheap time.
+
+**Decided:** the owner approved adding the requirement ("anytime we can improve
+shielding to reduce interference, let's do it"). The metal zone partitions stay
+as planned.
+
+**Waiting on:** board 4 detail pass (open item 32).
+
 ## 2026-12-12 — Kestrel made public as a fresh copy (`KE4CON/Kestrel-Transceiver`)
 
 **Phase:** pre-Phase-0 (design/planning) — no change to the plan.
@@ -2941,10 +2961,11 @@ or narrowing to a smaller specific subset for another scripted pass.
 
 ---
 
-## Open items (as of 2026-12-12)
+## Open items (as of 2026-12-28)
 
 | # | Item | Waiting on | Since |
 |---|---|---|---|
+| 32 | **Board 4 shield fence (Strategy Ch. 7, E8).** Arrangement, parts, heat and lid height are open; nothing is designed or measured. | Board 4 detail pass | 2026-12-28 |
 | 31 | **Vendor files are local-only since the public copy.** On each computer that needs them, download Raspberry Pi's CM5 IO Board rev 2 KiCad files, the K9HZ/T41 Gerbers and the vendor BOMs into their folders (each README gives the source; `SHA256SUMS` checks the Gerbers), then run `hardware/vendor-boms/make_bom_pdf.py` to rebuild the consolidated BOM workbook and PDF locally | Whenever board fabrication or BOM work resumes | 2026-12-12 |
 | ~~28~~ | ~~**The DUC question**~~ — **CLOSED 2026-08-31 (k): Option 1, full DDC/DUC.** AD9744 DAC + ECP5-45F, both on the FPGA that does the DDC. Surveys performed first (Hermes precedent, DAC survey, FPGA estimate); AD9744 lifecycle verified Active and in stock via the `ACPZRL7` reel variant. Interface A now carries baseband I/Q both directions, so B3 is unblocked. Original text: **should transmit go direct up-conversion too?** Item 27 settled receive only; transmit is still PCM1794 + Tayloe QSE + Si5351 LO. Board 4 is drawn **once** and carries an FPGA regardless, so deciding this after the fact means a board 4 redesign. It also reshapes **Interface A** (I²S to a DAC vs baseband I/Q to an FPGA), so it **blocks Stage B's B3** and must be settled with or before it — not at the board 4 detail pass | A decision session; needs a transmit-DAC survey and an FPGA-resource estimate | 2026-08-31 |
 | 26 | **Stage A — execute the Phase 0 jitter gate** (p99.9 block time < 5 ms over 24 h under `SCHED_FIFO`/`isolcpus`/`mlockall`). Never run despite being queued on kit arrival 2026-08-17; `software/`/`firmware/` are still empty. Now runnable on the **real CM5 + IO Board** rather than the Pi 5 proxy. Can still invalidate every board design in the project, and also produces the real measurements that turn Interface B's still-PROPOSED numbers (62.5 MHz SPI, 2048-sample blocks, 921,600 baud — decision-audit item 12) into ratified board 5 layout constraints. **Scope discipline: the gate question needs a representative synthetic load, not the full receive-chain port** — that belongs to Stage E | Owner go-ahead; then bench time | 2026-08-31 |
