@@ -1,5 +1,16 @@
 # CLAUDE.md — Kestrel SDR Transceiver
 
+## The only live repository
+
+All Kestrel work is pulled from and pushed to **`KE4CON/Kestrel-Transceiver`**.
+`KE4CON/Kestrel-Archive` is a read-only history copy: never take current work
+from it. GitHub forwards the old name `KE4CON/Kestrel` to the archive, so a
+folder whose address still says `Kestrel.git` is talking to the archive.
+
+Before any fetch, pull or push, and before saying a copy is up to date, run
+`gh repo view --json nameWithOwner` in the folder. If it does not say
+`KE4CON/Kestrel-Transceiver`, stop and tell the owner.
+
 ## Project Overview
 
 **Kestrel** is a 100 W, 160 m – 6 m software-defined amateur radio transceiver.
