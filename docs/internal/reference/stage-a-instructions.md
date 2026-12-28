@@ -120,7 +120,7 @@ Write down the address it prints (something like `192.168.1.50` — yours will b
 
 ```bash
 sudo apt update && sudo apt full-upgrade -y
-sudo apt install -y build-essential libfftw3-dev git stress-ng libraspberrypi-bin
+sudo apt install -y build-essential libfftw3-dev git stress-ng raspi-utils
 sudo reboot
 ```
 
@@ -306,10 +306,10 @@ VERDICT: PASS — p99.9 is under the 5 ms gate.
 **Before trusting any verdict, check the thermal log:**
 
 ```bash
-grep -v "0x0" thermal-24h.csv | head
+tail -n +2 thermal-24h.csv | grep -v ",0x0," | head
 ```
 
-If that prints nothing, the machine never throttled and the result is real. If it prints lines, the processor slowed itself down during the run and **the result is invalid** — fix the cooling and run it again.
+The first part of that command skips the column headings, so only real readings are checked. If it prints nothing, the machine never throttled and the result is real. If it prints lines, the processor slowed itself down during the run and **the result is invalid** — fix the cooling and run it again.
 
 **Then record it.** Per the project's standing rules, this goes in three places, in the same session:
 
