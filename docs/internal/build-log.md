@@ -28,6 +28,21 @@ entries go at the top, right under "Open items."
 
 ---
 
+## 2026-12-30 — Noise checks on the copper made required
+
+**Phase:** pre-Phase-0 (design/planning) — no change to the plan's order.
+
+**Did:** read KI3P's write-up on using AI to design a combined T41 board. Added
+required noise checks to the work order (Rev 0.6).
+
+**Why:** this project's boards 5 and 8 were laid out largely by scripts and
+autorouting, with some hand finishing, and "ALL CLEAR" checks rules, not noise.
+
+**Decided:** board 4's sensitive area is routed by a person and simulated before
+ordering; boards 5 and 8 get a noise review. (Owner, 2026-12-30.)
+
+**Waiting on:** board 4 detail pass; Stage D (open item 33).
+
 ## 2026-12-28 (c) — Two mistakes in the Stage A guide fixed
 
 **Phase:** Stage A — the Phase 0 gate, still not run.
@@ -2997,10 +3012,11 @@ or narrowing to a smaller specific subset for another scripted pass.
 
 ---
 
-## Open items (as of 2026-12-28)
+## Open items (as of 2026-12-30)
 
 | # | Item | Waiting on | Since |
 |---|---|---|---|
+| 33 | **Noise checks on the copper (work order, Verification).** Board 4: hand layout plus electromagnetic simulation, pass figure not yet set; decide who does the hand routing. Boards 5 and 8: noise review of the finished copper | Board 4 detail pass; Stage D | 2026-12-30 |
 | 32 | **Board 4 shield fence (Strategy Ch. 7, E8).** Arrangement, parts, heat and lid height are open; nothing is designed or measured. | Board 4 detail pass | 2026-12-28 |
 | 31 | **Vendor files are local-only since the public copy.** On each computer that needs them, download Raspberry Pi's CM5 IO Board rev 2 KiCad files, the K9HZ/T41 Gerbers and the vendor BOMs into their folders (each README gives the source; `SHA256SUMS` checks the Gerbers), then run `hardware/vendor-boms/make_bom_pdf.py` to rebuild the consolidated BOM workbook and PDF locally | Whenever board fabrication or BOM work resumes | 2026-12-12 |
 | ~~28~~ | ~~**The DUC question**~~ — **CLOSED 2026-08-31 (k): Option 1, full DDC/DUC.** AD9744 DAC + ECP5-45F, both on the FPGA that does the DDC. Surveys performed first (Hermes precedent, DAC survey, FPGA estimate); AD9744 lifecycle verified Active and in stock via the `ACPZRL7` reel variant. Interface A now carries baseband I/Q both directions, so B3 is unblocked. Original text: **should transmit go direct up-conversion too?** Item 27 settled receive only; transmit is still PCM1794 + Tayloe QSE + Si5351 LO. Board 4 is drawn **once** and carries an FPGA regardless, so deciding this after the fact means a board 4 redesign. It also reshapes **Interface A** (I²S to a DAC vs baseband I/Q to an FPGA), so it **blocks Stage B's B3** and must be settled with or before it — not at the board 4 detail pass | A decision session; needs a transmit-DAC survey and an FPGA-resource estimate | 2026-08-31 |
