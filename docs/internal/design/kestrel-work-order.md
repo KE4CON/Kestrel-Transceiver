@@ -97,7 +97,7 @@ Ordered by how much they block the hubs:
 
 ## Stage D — Hub board design: boards 5 and 8
 
-Only now, and only against Stage B's frozen contracts. Per board: schematic capture → ERC clean → netlist verified against the contract → **reference-design comparison** → **SPICE on the board's listed analog subcircuits** → **owner's source spot-check** → placement → routing → `verify_board.py` reports **ALL CLEAR** (the standing pre-fab gate) → design review against `schematic-review-checklist.md` → **human expert review** (required for board 8) → **predicted-values bring-up sheet written**. The same pipeline applies to every spoke board when it reaches schematic depth. See **Verification** below.
+Only now, and only against Stage B's frozen contracts. Per board: schematic capture → ERC clean → netlist verified against the contract → **reference-design comparison** → **SPICE on the board's listed analog subcircuits** → **owner's source spot-check** → placement → routing → **noise checks on the copper** (Verification, below) → `verify_board.py` reports **ALL CLEAR** (the standing pre-fab gate) → design review against `schematic-review-checklist.md` → **human expert review** (required for board 8) → **predicted-values bring-up sheet written**. The same pipeline applies to every spoke board when it reaches schematic depth. See **Verification** below.
 
 Board 8 may run slightly ahead of board 5 once B4's power budget is frozen, since its dependencies are narrower.
 
@@ -161,6 +161,37 @@ layers the owner can perform directly are marked as such.
 layout; layer 8 before Stage F for the boards that require it; layer 9 for the
 circuits listed below, as soon as their schematics exist; layer 10 at Stage G.
 **Nothing reaches Stage F until every applicable layer from 2 to 9 is clean.**
+
+### Noise checks on the copper (added 2026-12-30)
+
+Layer 7 checks spacing and connections. **It does not check noise**, so a
+board can report ALL CLEAR and still carry its digital noise into the
+receiver. A community builder (Oliver, KI3P, on a T41 board, December 2026)
+compared a machine-routed layout with a hand layout in simulation: both were
+taken through the rule checks, and the machine-routed one coupled far more
+digital noise into the receiver inputs. That result is simulated, not
+measured, and this project has not reproduced it.
+
+**Board 4 (required before Stage F):**
+
+- The receive input area (preselector interface, ADC driver, ADC inputs,
+  sample clock) and the digital lines near it are **placed and routed by a
+  person** in KiCad's interactive router, not by a script or an autorouter.
+- An **electromagnetic simulation** of the layout estimates how much each
+  digital source reaches the receive input. openEMS (free) is the candidate
+  tool; it has not been used on this project yet. The pass figure is not set:
+  choose it at the board 4 detail pass and write it here.
+- The bench birdie survey (Strategy Chapter 7) still has the last word.
+
+**Boards 5 and 8 (required before Stage F):**
+
+- A **noise review** of the finished copper, by something or someone other
+  than the tool that routed it: the current loop and switching node of every
+  switching regulator, unbroken return paths under fast digital lines, the
+  distance from noisy lines to sensitive ones and to anything leaving the
+  board, and where the damping resistors sit.
+- Findings go in `docs/internal/audit/FINDINGS.md`. Only what the review
+  flags is rerouted (Rule #1).
 
 ### Layer 4 — reference-design comparison
 
@@ -296,7 +327,7 @@ would damage hardware or break compliance belongs on it.
 | RP2350 firmware | Phase 4 loopback fixtures on the two Pico 2 modules in hand |
 | C++ application and DSP | Phoenix's ported GoogleTest suite, golden I/Q vectors, `hal_sim`, sanitizers in CI (Stage E) |
 | CM5 real-time timing | **Stage A's jitter gate** |
-| RF and fast-digital layout | Layout rules and ground/return-path discipline at layer 5; an electromagnetic field solver only if a specific path needs it |
+| RF and fast-digital layout | Layout rules and ground/return-path discipline at layer 5; **the noise checks on the copper** (above): electromagnetic simulation required for board 4, noise review for boards 5 and 8 |
 | EMC | The existing EMC verification protocol at bring-up (tinySA-class analyzer, near-field probes) |
 
 ### Tooling, as verified 2026-09-13
@@ -348,6 +379,7 @@ The third claimant is the *easy* one, and it is worth saying why before B3 runs:
 
 | Rev | Date | Change |
 |---|---|---|
+| 0.6 | 2026-12-30 | Noise checks on the copper added to Verification and Stage D: hand layout and electromagnetic simulation required for board 4, noise review required for boards 5 and 8. |
 | 0.5 | 2026-09-15 | Finding 2 resolved by the owner's decision on decision-audit item 4: bare RP2350B, fab-placed, 48 GPIO. B2 now allocates against 48 pins and picks up flash (or RP2354B), crystal, core supply, USB boot, and debug as board 5 design tasks. |
 | 0.4 | 2026-09-13 | **Verification section added.** A seven-layer stack (contract → ERC → independent read-back → SPICE → DRC/`verify_board.py` → design review → bench), each layer's blind spot stated. Eight analog subcircuits named for simulation with pass conditions, T19's pad/limiter first. What SPICE cannot check, and what checks it instead. Tooling verified on the design machine: KiCad 10.0 with bundled ngspice; `kicad-cli` exports SPICE netlists from the real schematic; no standalone ngspice binary yet. Stage D's pipeline gains the SPICE step; Stage F's gate references the stack. **Expanded the same day** after the owner asked how a non-engineer can trust AI-drafted board designs: the stack grows to ten layers built on the principle that **the design must pass checks that are not the designer**. Added reference-design comparison, an owner-performed source spot-check, mandatory human expert review for board 8, board 1, T19's pad/limiter, and board 4, subcircuit test boards for the riskiest circuits, and a predicted-values bring-up sheet (with test points as a schematic requirement). Notes that `verify_board.py` shares its author's blind spots, and that a second AI review supplements but never satisfies human review. |
 | 0.1 | 2026-08-31 | First edition. Written under the owner's Rule #1 after the board 5/8 restart. Establishes the three sequencing rules, documents the hub/spoke inversion with the seven blocked connections, and supersedes `kestrel-strategy.md` Ch. 4 Part 3's phase plan for whole-project ordering. |

@@ -6,6 +6,10 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ---
 
+## 2026-12-30 — Noise checks on the circuit boards
+
+- **Made noise checks required before boards are ordered (PR #6).** Board 4 gets a hand-routed receive area and a computer simulation of noise; boards 5 and 8 get a noise review. Passing the layout rules does not show that a board is quiet.
+
 ## 2026-12-28 — Stage A guide corrected
 
 - **Fixed two mistakes in the 24-hour timing test guide (PR #5).** The setup step now installs a package that exists on the current Raspberry Pi OS, and the overheating check no longer prints a line after a good run. Not yet tried on the Compute Module 5.
